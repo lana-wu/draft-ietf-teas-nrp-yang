@@ -1,0 +1,79 @@
+module: ietf-nrp-device
+  +--rw nrp-policies
+     +--rw qos-profiles
+     |  +--rw phb-profile-identifier* [id]
+     |     +--rw id    string
+     +--rw nrp-policy* [name]
+        +--rw name                    string
+        +--rw nrp-id?                 uint32
+        +--rw resource-reservation
+        |  +--rw (max-bw-type)?
+        |     +--:(bw-value)
+        |     |  +--rw maximum-bandwidth?           uint64
+        |     +--:(bw-percentage)
+        |        +--rw maximum-bandwidth-percent?
+        |                rt-types:percentage
+        +--rw selector-id
+        |  +--rw ipv4-derived {ipv4-selector}?
+        |  |  +--rw destination-prefix*   inet:ipv4-prefix
+        |  +--rw ipv6
+        |  |       {ipv6-hbh-selector or srv6-selector or
+ipv6-destination-selector}?
+        |  |  +--rw (selector-type)?
+        |  |     +--:(dedicated) {ipv6-hbh-selector}?
+        |  |     |  +--rw ipv6-hbh-eh?          uint32
+        |  |     +--:(srv6-derived) {srv6-selector}?
+        |  |     |  +--rw srv6-sid*             srv6-types:srv6-sid
+        |  |     +--:(ipv6-destination-derived)
+        |  |              {ipv6-destination-selector}?
+        |  |        +--rw destination-prefix*   inet:ipv6-prefix
+        |  +--rw mpls
+        |  |       {mpls-mna-selector or mpls-post-stack-selector}?
+        |  |  +--rw (mpls-encapsulation)?
+        |  |     +--:(mna-in-stack) {mpls-mna-selector}?
+        |  |     |  +--rw in-stack-identifier?     uint32
+        |  |     |  +--rw identifier-format?       enumeration
+        |  |     +--:(post-stack) {mpls-post-stack-selector}?
+        |  |        +--rw post-stack-identifier?   uint32
+        |  +--rw acl-ref*        acl-ref {acl-selector}?
+        +--rw phb-profile?            leafref
+        +--rw igp-congruent!
+        |  +--rw multi-topology-id?   uint32
+        |  +--rw algo-id?             uint32
+        |  +--rw sharing?             boolean
+        +--rw interfaces
+           +--rw interface* [interface]
+              +--rw interface               if:interface-ref
+              +--rw resource-reservation
+              |  +--rw (max-bw-type)?
+              |     +--:(bw-value)
+              |     |  +--rw maximum-bandwidth?           uint64
+              |     +--:(bw-percentage)
+              |        +--rw maximum-bandwidth-percent?
+              |                rt-types:percentage
+              +--rw selector-id
+              |  +--rw ipv4-derived {ipv4-selector}?
+              |  |  +--rw destination-prefix*   inet:ipv4-prefix
+              |  +--rw ipv6
+              |  |       {ipv6-hbh-selector or srv6-selector or
+ipv6-destination-selector}?
+              |  |  +--rw (selector-type)?
+              |  |     +--:(dedicated) {ipv6-hbh-selector}?
+              |  |     |  +--rw ipv6-hbh-eh?          uint32
+              |  |     +--:(srv6-derived) {srv6-selector}?
+              |  |     |  +--rw srv6-sid*
+              |  |     |          srv6-types:srv6-sid
+              |  |     +--:(ipv6-destination-derived)
+              |  |              {ipv6-destination-selector}?
+              |  |        +--rw destination-prefix*
+              |  |                inet:ipv6-prefix
+              |  +--rw mpls
+              |  |       {mpls-mna-selector or mpls-post-stack-selector}?
+              |  |  +--rw (mpls-encapsulation)?
+              |  |     +--:(mna-in-stack) {mpls-mna-selector}?
+              |  |     |  +--rw in-stack-identifier?     uint32
+              |  |     |  +--rw identifier-format?       enumeration
+              |  |     +--:(post-stack) {mpls-post-stack-selector}?
+              |  |        +--rw post-stack-identifier?   uint32
+              |  +--rw acl-ref*        acl-ref {acl-selector}?
+              +--rw phb-profile?            leafref

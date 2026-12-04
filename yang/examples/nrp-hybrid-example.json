@@ -1,0 +1,43 @@
+{
+  "ietf-network:networks": {
+    "ietf-nrp:nrp-policies": {
+      "qos-profiles": {
+        "phb-profile-identifier": [
+          {
+            "id": "high-bandwidth"
+          },
+          {
+            "id": "low-latency"
+          },
+          {
+            "id": "standard"
+          }
+        ]
+      },
+      "nrp-policy": [
+        {
+          "name": "NRP1-Low-Latency",
+          "nrp-id": 100,
+          "mode": "ietf-nrp:hybrid-plane-partition",
+          "resource-reservation": {
+            "maximum-bandwidth": "1000000000"
+          },
+          "selector-id": {
+            "ipv6": {
+              "srv6-sid": [
+                "2001:db8:100:0:0:0:0:0/128"
+              ]
+            }
+          },
+          "phb-profile": "low-latency",
+          "topology": {
+            "igp-congruent": {
+              "algo-id": 128,
+              "sharing": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

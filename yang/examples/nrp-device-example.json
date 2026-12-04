@@ -1,0 +1,109 @@
+{
+  "ietf-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet0/0/0/0",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true
+      },
+      {
+        "name": "GigabitEthernet0/0/0/1",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true
+      },
+      {
+        "name": "GigabitEthernet0/0/0/2",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true
+      }
+    ]
+  },
+  "ietf-nrp-device:nrp-policies": {
+    "qos-profiles": {
+      "phb-profile-identifier": [
+        {
+          "id": "High-Priority-PHB"
+        },
+        {
+          "id": "Standard-PHB"
+        }
+      ]
+    },
+    "nrp-policy": [
+      {
+        "name": "NRP-Premium-Service",
+        "nrp-id": 100,
+        "resource-reservation": {
+          "maximum-bandwidth-percent": 20
+        },
+        "selector-id": {
+          "ipv6": {
+            "ipv6-hbh-eh": 100
+          }
+        },
+        "phb-profile": "High-Priority-PHB",
+        "igp-congruent": {
+          "algo-id": 128,
+          "sharing": false
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "interface": "GigabitEthernet0/0/0/0",
+              "resource-reservation": {
+                "maximum-bandwidth-percent": 40
+              },
+              "selector-id": {
+                "ipv6": {
+                  "ipv6-hbh-eh": 101
+                }
+              },
+              "phb-profile": "High-Priority-PHB"
+            },
+            {
+              "interface": "GigabitEthernet0/0/0/1",
+              "resource-reservation": {
+                "maximum-bandwidth-percent": 30
+              },
+              "selector-id": {
+                "ipv6": {
+                  "ipv6-hbh-eh": 102
+                }
+              },
+              "phb-profile": "High-Priority-PHB"
+            }
+          ]
+        }
+      },
+      {
+        "name": "NRP-Standard-Service",
+        "nrp-id": 300,
+        "resource-reservation": {
+          "maximum-bandwidth-percent": 50
+        },
+        "selector-id": {
+          "ipv6": {
+            "ipv6-hbh-eh": 300
+          }
+        },
+        "phb-profile": "Standard-PHB",
+        "interfaces": {
+          "interface": [
+            {
+              "interface": "GigabitEthernet0/0/0/2",
+              "resource-reservation": {
+                "maximum-bandwidth-percent": 50
+              },
+              "selector-id": {
+                "ipv6": {
+                  "ipv6-hbh-eh": 301
+                }
+              },
+              "phb-profile": "Standard-PHB"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

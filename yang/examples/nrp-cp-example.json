@@ -1,0 +1,65 @@
+{
+  "ietf-network:networks": {
+    "ietf-topology-filter:topology-filters": {
+      "topology-filter": [
+        {
+          "name": "example-topo-filter-1",
+          "topology-ref": {
+            "igp-domain-identifier": {
+              "protocol-id": "ospfv3",
+              "instance-id": 1,
+              "division-id": 0,
+              "algo-id": 128,
+              "mt-id": 0
+            }
+          },
+          "include-any": {
+            "node-prefix": [
+              "2001:db8:d1::/48",
+              "2001:db8:d2::/48",
+              "2001:db8:d3::/48"
+            ]
+          }
+        }
+      ]
+    },
+    "ietf-nrp:nrp-policies": {
+      "qos-profiles": {
+        "phb-profile-identifier": [
+          {
+            "id": "high-bandwidth"
+          },
+          {
+            "id": "low-latency"
+          },
+          {
+            "id": "standard"
+          }
+        ]
+      },
+      "nrp-policy": [
+        {
+          "name": "NRP2-High-Bandwidth",
+          "nrp-id": 200,
+          "mode": "control-plane-partition",
+          "resource-reservation": {
+            "maximum-bandwidth": "10000000000"
+          },
+          "phb-profile": "high-bandwidth",
+          "topology": {
+            "filters": {
+              "filter": [
+                {
+                  "filter-ref": "example-topo-filter-1",
+                  "resource-reservation": {
+                    "maximum-bandwidth": "10000000000"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

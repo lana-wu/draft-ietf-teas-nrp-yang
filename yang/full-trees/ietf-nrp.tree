@@ -1,0 +1,178 @@
+module: ietf-nrp
+
+  augment /nw:networks:
+    +--rw nrp-policies
+       +--rw qos-profiles
+       |  +--rw phb-profile-identifier* [id]
+       |     +--rw id    string
+       +--rw nrp-policy* [name]
+          +--rw name                    string
+          +--rw nrp-id                  uint32
+          +--rw mode                    identityref
+          +--rw resource-reservation
+          |  +--rw (max-bw-type)?
+          |     +--:(bw-value)
+          |     |  +--rw maximum-bandwidth?           uint64
+          |     +--:(bw-percentage)
+          |        +--rw maximum-bandwidth-percent?
+          |                rt-types:percentage
+          +--rw selector-id
+          |  +--rw ipv4-derived {ipv4-selector}?
+          |  |  +--rw destination-prefix*   inet:ipv4-prefix
+          |  +--rw ipv6
+          |  |       {ipv6-hbh-selector or srv6-selector or
+ipv6-destination-selector}?
+          |  |  +--rw (selector-type)?
+          |  |     +--:(dedicated) {ipv6-hbh-selector}?
+          |  |     |  +--rw ipv6-hbh-eh?          uint32
+          |  |     +--:(srv6-derived) {srv6-selector}?
+          |  |     |  +--rw srv6-sid*             srv6-types:srv6-sid
+          |  |     +--:(ipv6-destination-derived)
+          |  |              {ipv6-destination-selector}?
+          |  |        +--rw destination-prefix*   inet:ipv6-prefix
+          |  +--rw mpls
+          |  |       {mpls-mna-selector or mpls-post-stack-selector}?
+          |  |  +--rw (mpls-encapsulation)?
+          |  |     +--:(mna-in-stack) {mpls-mna-selector}?
+          |  |     |  +--rw in-stack-identifier?     uint32
+          |  |     |  +--rw identifier-format?       enumeration
+          |  |     +--:(post-stack) {mpls-post-stack-selector}?
+          |  |        +--rw post-stack-identifier?   uint32
+          |  +--rw acl-ref*        acl-ref {acl-selector}?
+          +--rw phb-profile?            leafref
+          +--rw topology
+             +--rw igp-congruent!
+             |  +--rw multi-topology-id?   uint32
+             |  +--rw algo-id?             uint32
+             |  +--rw sharing?             boolean
+             +--rw (topology-type)?
+                +--:(selection)
+                |  +--rw select
+                |     +--rw topology-group* [group-id]
+                |        +--rw group-id                string
+                |        +--rw network-ref?
+                |        |       -> /nw:networks/network/network-id
+                |        +--rw link* [link-ref]
+                |        |  +--rw link-ref    leafref
+                |        +--rw resource-reservation
+                |        |  +--rw (max-bw-type)?
+                |        |     +--:(bw-value)
+                |        |     |  +--rw maximum-bandwidth?
+                |        |     |          uint64
+                |        |     +--:(bw-percentage)
+                |        |        +--rw maximum-bandwidth-percent?
+                |        |                rt-types:percentage
+                |        +--rw link-partition-type?    identityref
+                |        +--rw phb-profile?            leafref
+                +--:(filter)
+                   +--rw filters
+                      +--rw filter* [filter-ref]
+                         +--rw filter-ref
+                         |       topo-filter-ref
+                         +--rw resource-reservation
+                         |  +--rw (max-bw-type)?
+                         |     +--:(bw-value)
+                         |     |  +--rw maximum-bandwidth?
+                         |     |          uint64
+                         |     +--:(bw-percentage)
+                         |        +--rw maximum-bandwidth-percent?
+                         |                rt-types:percentage
+                         +--rw selector-id
+                         |  +--rw ipv4-derived {ipv4-selector}?
+                         |  |  +--rw destination-prefix*
+                         |  |          inet:ipv4-prefix
+                         |  +--rw ipv6
+                         |  |       {ipv6-hbh-selector or srv6-selector or
+ipv6-destination-selector}?
+                         |  |  +--rw (selector-type)?
+                         |  |     +--:(dedicated)
+                         |  |     |        {ipv6-hbh-selector}?
+                         |  |     |  +--rw ipv6-hbh-eh?
+                         |  |     |          uint32
+                         |  |     +--:(srv6-derived) {srv6-selector}?
+                         |  |     |  +--rw srv6-sid*
+                         |  |     |          srv6-types:srv6-sid
+                         |  |     +--:(ipv6-destination-derived)
+                         |  |              {ipv6-destination-selector}?
+                         |  |        +--rw destination-prefix*
+                         |  |                inet:ipv6-prefix
+                         |  +--rw mpls
+                         |  |       {mpls-mna-selector or mpls-post-stack-selector}?
+                         |  |  +--rw (mpls-encapsulation)?
+                         |  |     +--:(mna-in-stack)
+                         |  |     |        {mpls-mna-selector}?
+                         |  |     |  +--rw in-stack-identifier?
+                         |  |     |  |       uint32
+                         |  |     |  +--rw identifier-format?
+                         |  |     |          enumeration
+                         |  |     +--:(post-stack)
+                         |  |              {mpls-post-stack-selector}?
+                         |  |        +--rw post-stack-identifier?
+                         |  |                uint32
+                         |  +--rw acl-ref*        acl-ref
+                         |          {acl-selector}?
+                         +--rw phb-profile?            leafref
+  augment /nw:networks/nw:network/nw:network-types:
+    +--rw nrp!
+  augment /nw:networks/nw:network/nw:node:
+    +--ro (nrp-attachment-type)?
+       +--:(single-nrp)
+       |  +--ro nrp-node-attributes
+       |     +--ro selector-id
+       |        +--ro srv6?                srv6-types:srv6-sid
+       |        +--ro mpls-nrp-selector?   uint32
+       +--:(multi-nrp)
+          +--ro node-nrp-list
+             +--ro nrp* [nrp-id]
+                +--ro nrp-id                 uint32
+                +--ro nrp-node-attributes
+                   +--ro selector-id
+                      +--ro srv6?                srv6-types:srv6-sid
+                      +--ro mpls-nrp-selector?   uint32
+  augment /nw:networks/nw:network/nt:link:
+    +--ro (nrp-attachment-type)?
+       +--:(single-nrp)
+       |  +--ro nrp-link-attributes
+       |     +--ro link-partition-type?   identityref
+       |     +--ro bandwidth-value?       uint64
+       |     +--ro selector-id
+       |     |  +--ro srv6?                srv6-types:srv6-sid
+       |     |  +--ro mpls-nrp-selector?   uint32
+       |     +--ro statistics
+       |        +--ro status
+       |        |  +--ro admin-status
+       |        |  |  +--ro status?        identityref
+       |        |  |  +--ro last-change?   yang:date-and-time
+       |        |  +--ro oper-status
+       |        |     +--ro status?        identityref
+       |        |     +--ro last-change?   yang:date-and-time
+       |        +--ro one-way-available-bandwidth?   uint64
+       |        +--ro one-way-utilized-bandwidth?    uint64
+       |        +--ro one-way-min-delay?             uint32
+       |        +--ro one-way-max-delay?             uint32
+       |        +--ro one-way-delay-variation?       uint32
+       |        +--ro one-way-packet-loss?           decimal64
+       +--:(multi-nrp)
+          +--ro link-nrp-list
+             +--ro nrp* [nrp-id]
+                +--ro nrp-id                 uint32
+                +--ro nrp-link-attributes
+                   +--ro link-partition-type?   identityref
+                   +--ro bandwidth-value?       uint64
+                   +--ro selector-id
+                   |  +--ro srv6?                srv6-types:srv6-sid
+                   |  +--ro mpls-nrp-selector?   uint32
+                   +--ro statistics
+                      +--ro status
+                      |  +--ro admin-status
+                      |  |  +--ro status?        identityref
+                      |  |  +--ro last-change?   yang:date-and-time
+                      |  +--ro oper-status
+                      |     +--ro status?        identityref
+                      |     +--ro last-change?   yang:date-and-time
+                      +--ro one-way-available-bandwidth?   uint64
+                      +--ro one-way-utilized-bandwidth?    uint64
+                      +--ro one-way-min-delay?             uint32
+                      +--ro one-way-max-delay?             uint32
+                      +--ro one-way-delay-variation?       uint32
+                      +--ro one-way-packet-loss?           decimal64

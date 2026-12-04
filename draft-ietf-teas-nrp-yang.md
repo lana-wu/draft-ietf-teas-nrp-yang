@@ -10,14 +10,14 @@ consensus: true
 v: 3
 ipr: trust200902
 area: "Routing"
-workgroup: "TEAS Working Group"
+workgroup: "Traffic Engineering Architecture and Signaling"
 keyword:
   - Network Slice
   - Network Resource Partition
   - NRP
   - YANG
 venue:
-  group: "TEAS"
+  group: "Traffic Engineering Architecture and Signaling"
   type: "Working Group"
   mail: "teas@ietf.org"
   arch: "https://mailarchive.ietf.org/arch/browse/teas/"
@@ -27,7 +27,7 @@ author:
     org: Huawei Technologies
     city: Nanjing
     country: China
-    role: editor    
+    role: editor
     email: lana.wubo@huawei.com
 
   - name: Dhruv Dhody

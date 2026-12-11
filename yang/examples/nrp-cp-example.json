@@ -9,7 +9,7 @@
               "protocol-id": "ospfv3",
               "instance-id": 1,
               "division-id": 0,
-              "algo-id": 128,
+              "algo-number": 128,
               "mt-id": 0
             }
           },
@@ -41,7 +41,7 @@
         {
           "name": "NRP2-High-Bandwidth",
           "nrp-id": 200,
-          "mode": "control-plane-partition",
+          "mode": "ietf-nrp:control-plane-partition",
           "resource-reservation": {
             "maximum-bandwidth": "10000000000"
           },

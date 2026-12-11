@@ -874,7 +874,7 @@ examples illustrate four typical scenarios:
 * Example 3: A device-level NRP Policies with per-Interface
   configuration.
 
-* Example 4: NRP operational state monitoring examples.  
+* Example 4: NRP operational state monitoring examples.
 
 {{fig-net}} shows an example of three nodes NRPs network: D1, D2, and
 D3.

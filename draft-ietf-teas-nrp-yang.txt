@@ -2,7 +2,7 @@
 
 
 
-Traffic Engineering Architecture and Signaling                B. Wu, Ed.
+Traffic Engineering Architecture and Signaling                     B. Wu
 Internet-Draft                                                  D. Dhody
 Intended status: Standards Track                     Huawei Technologies
 Expires: 14 June 2027                                       V. P. Beeram
@@ -616,7 +616,7 @@ Table of Contents
    and NRP selector IDs of an interface differ from the global NRP
    attributes of the device.
 
-   Figure 9 shows the tree diagram of the "ietf-nrp-device YANG module.
+   Figure 9 shows the tree diagram of the "ietf-nrp-device" YANG module.
 
    module: ietf-nrp-device
      +--rw nrp-policies
@@ -2701,7 +2701,7 @@ Contributors
 
 Authors' Addresses
 
-   Bo Wu (editor)
+   Bo Wu
    Huawei Technologies
    Nanjing
    China

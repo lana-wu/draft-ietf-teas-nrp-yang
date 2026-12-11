@@ -60,7 +60,7 @@ contributor:
   -
     name: Bin Wen
     org: Comcast
-    email: Bin_Wen@://comcast.com
+    email: Bin_Wen@:comcast.com
   -
     name: Ran Chen
     org: ZTE Corporation
@@ -255,7 +255,7 @@ The general operations of NRPs are as follows:
   creating an NRP instance while implementing the Network Slice
   Service request.
 
-* NRPs modification: When the capacity of an existing NPR link is
+* NRPs modification: When the capacity of an existing NRP link is
   close to maximum capacity, the bandwidth of the link could be
   increased.  And when an NRP links or nodes resources are
   insufficient, new NRP links and nodes could be added.
@@ -635,7 +635,7 @@ module: ietf-nrp-device
      |     +--rw id    string
      +--rw nrp-policy* [name]
         +--rw name                    string
-        +--rw nrp-id?                 uint32
+        +--rw nrp-id                  uint32
         +--rw resource-reservation
         |  +--rw (max-bw-type)?
         |        ...
@@ -863,7 +863,7 @@ suggestions.
 
 This section provides example instance data trees in JSON encoding
 {{!RFC7951}} for the NRP YANG models defined in this document.  The
-examples illustrate three typical scenarios:
+examples illustrate four typical scenarios:
 
 * Example 1: A network-level NRP policy with Hybrid Partition mode
   for low-latency services using SRv6 and Flex-Algo.
@@ -873,6 +873,8 @@ examples illustrate three typical scenarios:
 
 * Example 3: A device-level NRP Policies with per-Interface
   configuration.
+
+* Example 4: NRP operational state monitoring examples.  
 
 {{fig-net}} shows an example of three nodes NRPs network: D1, D2, and
 D3.
@@ -940,6 +942,47 @@ Standard-Service provides standard service on interface GE0/0/2.
 {::include-fold ./yang/examples/nrp-device-example.json}
 ~~~~
 {: #fig-ex3 title="Example of a Message Body to Create Device NRP Policy"}
+
+## NRP Operational State Monitoring Examples
+
+This section provides example instance data illustrating the operational state monitoring structures defined in Section 3.3.
+ Two complementary views are shown:
+
+* Monitoring example 1: a single-NRP view, where a link carries exactly
+ one NRP and its telemetry.
+* Monitoring example 2: a multi-NRP view, where a link carries multiple
+ NRPs and per-NRP telemetry.
+
+The examples assume the telemetry values (available/used bandwidth, one-way delay,
+ delay variation, packet loss) are representative samples that may be obtained by periodic polling
+ or by YANG-Push subscriptions {{?RFC8641}}.
+
+### Single-NRP View Example
+
+{{fig-mon-single}} shows the operational state of link D1–D2,
+ which is dedicated to a single NRP in data-plane partition mode
+ with an SRv6 SID as the selector. The "statistics" container
+ reports the current available/used bandwidth and one-way
+ performance metrics.
+
+~~~~ json
+{::include-fold ./yang/examples/nrp-mon-single-example.json}
+~~~~
+{: #fig-mon-single title="Example of Single-NRP Operational State Monitoring Data"}
+
+### Multi-NRP View Example
+
+{{fig-mon-multi}} shows the operational state of link D1–D3,
+ which is shared by two NRPs. NRP-1 is a data-plane partition
+ using an MPLS NRP selector, while NRP-2 is a control-plane
+ partition (hence no `selector-id` is present, consistent with
+ the mode requirements in Section 3.2.2). Each NRP carries
+ its own `statistics` container.
+
+~~~~ json
+{::include-fold ./yang/examples/nrp-mon-multi-example.json}
+~~~~
+{: #fig-mon-multi title="Example of Multi-NRP Operational State Monitoring Data"}
 
 # NRPs YANG Module Tree
 

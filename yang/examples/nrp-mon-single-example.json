@@ -1,0 +1,76 @@
+{
+  "ietf-network:networks": {
+    "network": [
+      {
+        "network-id": "nrp-mon-single",
+        "network-types": {
+          "ietf-nrp:nrp": {}
+        },
+        "node": [
+          {
+            "node-id": "D1",
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "1-2-1"
+              }
+            ],
+            "ietf-nrp:nrp-node-attributes": {
+              "selector-id": {
+                "srv6": "2001:db8:1::1/128"
+              }
+            }
+          },
+          {
+            "node-id": "D2",
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "2-1-1"
+              }
+            ],
+            "ietf-nrp:nrp-node-attributes": {
+              "selector-id": {
+                "srv6": "2001:db8:2::1/128"
+              }
+            }
+          }
+        ],
+        "ietf-network-topology:link": [
+          {
+            "link-id": "D1-D2",
+            "source": {
+              "source-node": "D1",
+              "source-tp": "1-2-1"
+            },
+            "destination": {
+              "dest-node": "D2",
+              "dest-tp": "2-1-1"
+            },
+            "ietf-nrp:nrp-link-attributes": {
+              "link-partition-type": "ietf-nrp:queue-partition",
+              "bandwidth-value": "10000000000",
+              "selector-id": {
+                "srv6": "2001:db8:1:2::1/128"
+              },
+              "statistics": {
+                "status": {
+                  "admin-status": {
+                    "status": "ietf-vpn-common:admin-up"
+                  },
+                  "oper-status": {
+                    "status": "ietf-vpn-common:op-up"
+                  }
+                },
+                "one-way-available-bandwidth": "4000000000",
+                "one-way-utilized-bandwidth": "6000000000",
+                "one-way-min-delay": 1000,
+                "one-way-max-delay": 1500,
+                "one-way-delay-variation": 200,
+                "one-way-packet-loss": "0.001"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

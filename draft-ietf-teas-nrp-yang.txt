@@ -1632,7 +1632,7 @@ Table of Contents
      // RFC Ed.: update the date below with the date of RFC
      // publication and remove this note.
 
-     revision 2026-06-01 {
+     revision 2026-12-04 {
        description
          "Initial revision.";
        reference
@@ -1649,8 +1649,8 @@ Table of Contents
          "Grouping for NRP QoS Per-Hop Behavior (PHB) profile.";
        leaf phb-profile {
          type leafref {
-           path "/nrp-dev:nrp-policies/nrp:qos-profiles"
-              + "/nrp:phb-profile-identifier/nrp:id";
+           path "/nrp-dev:nrp-policies/nrp-dev:qos-profiles"
+              + "/nrp-dev:phb-profile-identifier/nrp-dev:id";
          }
          description
            "PHB profile identifier, specifying the forwarding treatment
@@ -1682,6 +1682,7 @@ Table of Contents
          }
          leaf nrp-id {
            type uint32;
+           mandatory true;
            description
              "A 32-bit ID that uniquely identifies the NRP
               created by the enforcement of this NRP policy.";

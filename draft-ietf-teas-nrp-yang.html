@@ -1264,6 +1264,17 @@ Services.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
                 <p id="section-toc.1-1.11.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-device-level-nrp-policy-exa" class="internal xref">Device-Level NRP Policy Example</a></p>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4">
+                <p id="section-toc.1-1.11.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-nrp-operational-state-monit" class="internal xref">NRP Operational State Monitoring Examples</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4.2.1">
+                    <p id="section-toc.1-1.11.2.4.2.1.1"><a href="#appendix-A.4.1" class="auto internal xref">A.4.1</a>.  <a href="#name-single-nrp-view-example" class="internal xref">Single-NRP View Example</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4.2.2">
+                    <p id="section-toc.1-1.11.2.4.2.2.1"><a href="#appendix-A.4.2" class="auto internal xref">A.4.2</a>.  <a href="#name-multi-nrp-view-example" class="internal xref">Multi-NRP View Example</a></p>
+</li>
+                </ul>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
@@ -1516,7 +1527,7 @@ creating an NRP instance while implementing the Network Slice
 Service request.<a href="#section-3.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-3.1-4.2">
-            <p id="section-3.1-4.2.1">NRPs modification: When the capacity of an existing NPR link is
+            <p id="section-3.1-4.2.1">NRPs modification: When the capacity of an existing NRP link is
 close to maximum capacity, the bandwidth of the link could be
 increased.  And when an NRP links or nodes resources are
 insufficient, new NRP links and nodes could be added.<a href="#section-3.1-4.2.1" class="pilcrow">¶</a></p>
@@ -2035,7 +2046,7 @@ module: ietf-nrp-device
      |     +--rw id    string
      +--rw nrp-policy* [name]
         +--rw name                    string
-        +--rw nrp-id?                 uint32
+        +--rw nrp-id                  uint32
         +--rw resource-reservation
         |  +--rw (max-bw-type)?
         |        ...
@@ -3510,6 +3521,10 @@ suggestions.<a href="#section-9-1" class="pilcrow">¶</a></p>
         <dd>
 <span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 8446</span>, <span class="seriesInfo">DOI 10.17487/RFC8446</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8446">https://www.rfc-editor.org/rfc/rfc8446</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8641">[RFC8641]</dt>
+        <dd>
+<span class="refAuthor">Clemm, A.</span> and <span class="refAuthor">E. Voit</span>, <span class="refTitle">"Subscription to YANG Notifications for Datastore Updates"</span>, <span class="seriesInfo">RFC 8641</span>, <span class="seriesInfo">DOI 10.17487/RFC8641</span>, <time datetime="2019-09" class="refDate">September 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8641">https://www.rfc-editor.org/rfc/rfc8641</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9000">[RFC9000]</dt>
         <dd>
 <span class="refAuthor">Iyengar, J., Ed.</span> and <span class="refAuthor">M. Thomson, Ed.</span>, <span class="refTitle">"QUIC: A UDP-Based Multiplexed and Secure Transport"</span>, <span class="seriesInfo">RFC 9000</span>, <span class="seriesInfo">DOI 10.17487/RFC9000</span>, <time datetime="2021-05" class="refDate">May 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a>&gt;</span>. </dd>
@@ -3534,7 +3549,7 @@ suggestions.<a href="#section-9-1" class="pilcrow">¶</a></p>
       </h2>
 <p id="appendix-A-1">This section provides example instance data trees in JSON encoding
 <span>[<a href="#RFC7951" class="cite xref">RFC7951</a>]</span> for the NRP YANG models defined in this document.  The
-examples illustrate three typical scenarios:<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+examples illustrate four typical scenarios:<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-A-2.1">
           <p id="appendix-A-2.1.1">Example 1: A network-level NRP policy with Hybrid Partition mode
@@ -3547,6 +3562,9 @@ mode for high-bandwidth services using topology filter.<a href="#appendix-A-2.2.
         <li class="normal" id="appendix-A-2.3">
           <p id="appendix-A-2.3.1">Example 3: A device-level NRP Policies with per-Interface
 configuration.<a href="#appendix-A-2.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-2.4">
+          <p id="appendix-A-2.4.1">Example 4: NRP operational state monitoring examples.<a href="#appendix-A-2.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="appendix-A-3"><a href="#fig-net" class="auto internal xref">Figure 12</a> shows an example of three nodes NRPs network: D1, D2, and
@@ -3865,6 +3883,274 @@ Standard-Service provides standard service on interface GE0/0/2.<a href="#append
 </div>
 </section>
 </div>
+<div id="nrp-operational-state-monitoring-examples">
+<section id="appendix-A.4">
+        <h3 id="name-nrp-operational-state-monit">
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-nrp-operational-state-monit" class="section-name selfRef">NRP Operational State Monitoring Examples</a>
+        </h3>
+<p id="appendix-A.4-1">This section provides example instance data illustrating the operational state monitoring structures defined in Section 3.3.
+ Two complementary views are shown:<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A.4-2.1">
+            <p id="appendix-A.4-2.1.1">Monitoring example 1: a single-NRP view, where a link carries exactly
+ one NRP and its telemetry.<a href="#appendix-A.4-2.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-A.4-2.2">
+            <p id="appendix-A.4-2.2.1">Monitoring example 2: a multi-NRP view, where a link carries multiple
+ NRPs and per-NRP telemetry.<a href="#appendix-A.4-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="appendix-A.4-3">The examples assume the telemetry values (available/used bandwidth, one-way delay,
+ delay variation, packet loss) are representative samples that may be obtained by periodic polling
+ or by YANG-Push subscriptions <span>[<a href="#RFC8641" class="cite xref">RFC8641</a>]</span>.<a href="#appendix-A.4-3" class="pilcrow">¶</a></p>
+<div id="single-nrp-view-example">
+<section id="appendix-A.4.1">
+          <h4 id="name-single-nrp-view-example">
+<a href="#appendix-A.4.1" class="section-number selfRef">A.4.1. </a><a href="#name-single-nrp-view-example" class="section-name selfRef">Single-NRP View Example</a>
+          </h4>
+<p id="appendix-A.4.1-1"><a href="#fig-mon-single" class="auto internal xref">Figure 16</a> shows the operational state of link D1–D2,
+ which is dedicated to a single NRP in data-plane partition mode
+ with an SRv6 SID as the selector. The "statistics" container
+ reports the current available/used bandwidth and one-way
+ performance metrics.<a href="#appendix-A.4.1-1" class="pilcrow">¶</a></p>
+<span id="name-example-of-single-nrp-opera"></span><div id="fig-mon-single">
+<figure id="figure-16">
+            <div class="breakable lang-json sourcecode" id="appendix-A.4.1-2.1">
+<pre>
+{
+  "ietf-network:networks": {
+    "network": [
+      {
+        "network-id": "nrp-mon-single",
+        "network-types": {
+          "ietf-nrp:nrp": {}
+        },
+        "node": [
+          {
+            "node-id": "D1",
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "1-2-1"
+              }
+            ],
+            "ietf-nrp:nrp-node-attributes": {
+              "selector-id": {
+                "srv6": "2001:db8:1::1/128"
+              }
+            }
+          },
+          {
+            "node-id": "D2",
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "2-1-1"
+              }
+            ],
+            "ietf-nrp:nrp-node-attributes": {
+              "selector-id": {
+                "srv6": "2001:db8:2::1/128"
+              }
+            }
+          }
+        ],
+        "ietf-network-topology:link": [
+          {
+            "link-id": "D1-D2",
+            "source": {
+              "source-node": "D1",
+              "source-tp": "1-2-1"
+            },
+            "destination": {
+              "dest-node": "D2",
+              "dest-tp": "2-1-1"
+            },
+            "ietf-nrp:nrp-link-attributes": {
+              "link-partition-type": "ietf-nrp:queue-partition",
+              "bandwidth-value": "10000000000",
+              "selector-id": {
+                "srv6": "2001:db8:1:2::1/128"
+              },
+              "statistics": {
+                "status": {
+                  "admin-status": {
+                    "status": "ietf-vpn-common:admin-up"
+                  },
+                  "oper-status": {
+                    "status": "ietf-vpn-common:op-up"
+                  }
+                },
+                "one-way-available-bandwidth": "4000000000",
+                "one-way-utilized-bandwidth": "6000000000",
+                "one-way-min-delay": 1000,
+                "one-way-max-delay": 1500,
+                "one-way-delay-variation": 200,
+                "one-way-packet-loss": "0.001"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+</pre>
+</div>
+<figcaption><a href="#figure-16" class="selfRef">Figure 16</a>:
+<a href="#name-example-of-single-nrp-opera" class="selfRef">Example of Single-NRP Operational State Monitoring Data</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="multi-nrp-view-example">
+<section id="appendix-A.4.2">
+          <h4 id="name-multi-nrp-view-example">
+<a href="#appendix-A.4.2" class="section-number selfRef">A.4.2. </a><a href="#name-multi-nrp-view-example" class="section-name selfRef">Multi-NRP View Example</a>
+          </h4>
+<p id="appendix-A.4.2-1"><a href="#fig-mon-multi" class="auto internal xref">Figure 17</a> shows the operational state of link D1–D3,
+ which is shared by two NRPs. NRP-1 is a data-plane partition
+ using an MPLS NRP selector, while NRP-2 is a control-plane
+ partition (hence no <code>selector-id</code> is present, consistent with
+ the mode requirements in Section 3.2.2). Each NRP carries
+ its own <code>statistics</code> container.<a href="#appendix-A.4.2-1" class="pilcrow">¶</a></p>
+<span id="name-example-of-multi-nrp-operat"></span><div id="fig-mon-multi">
+<figure id="figure-17">
+            <div class="breakable lang-json sourcecode" id="appendix-A.4.2-2.1">
+<pre>
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+{
+  "ietf-network:networks": {
+    "network": [
+      {
+        "network-id": "underlay-multi-nrp",
+        "node": [
+          {
+            "node-id": "D1",
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "1-3-1"
+              }
+            ],
+            "ietf-nrp:node-nrp-list": {
+              "nrp": [
+                {
+                  "nrp-id": 1,
+                  "nrp-node-attributes": {
+                    "selector-id": {
+                      "mpls-nrp-selector": 101
+                    }
+                  }
+                },
+                {
+                  "nrp-id": 2
+                }
+              ]
+            }
+          },
+          {
+            "node-id": "D3",
+            "ietf-network-topology:termination-point": [
+              {
+                "tp-id": "3-1-1"
+              }
+            ],
+            "ietf-nrp:node-nrp-list": {
+              "nrp": [
+                {
+                  "nrp-id": 1,
+                  "nrp-node-attributes": {
+                    "selector-id": {
+                      "mpls-nrp-selector": 101
+                    }
+                  }
+                },
+                {
+                  "nrp-id": 2
+                }
+              ]
+            }
+          }
+        ],
+        "ietf-network-topology:link": [
+          {
+            "link-id": "D1-D3",
+            "source": {
+              "source-node": "D1",
+              "source-tp": "1-3-1"
+            },
+            "destination": {
+              "dest-node": "D3",
+              "dest-tp": "3-1-1"
+            },
+            "ietf-nrp:link-nrp-list": {
+              "nrp": [
+                {
+                  "nrp-id": 1,
+                  "nrp-link-attributes": {
+                    "link-partition-type": "ietf-nrp:virtual-\
+                                                          interface",
+                    "bandwidth-value": "3000000000",
+                    "selector-id": {
+                      "mpls-nrp-selector": 101
+                    },
+                    "statistics": {
+                      "status": {
+                        "admin-status": {
+                          "status": "ietf-vpn-common:admin-up"
+                        },
+                        "oper-status": {
+                          "status": "ietf-vpn-common:op-up"
+                        }
+                      },
+                      "one-way-available-bandwidth": "1000000000",
+                      "one-way-utilized-bandwidth": "2000000000",
+                      "one-way-min-delay": 800,
+                      "one-way-max-delay": 1100,
+                      "one-way-delay-variation": 150,
+                      "one-way-packet-loss": "0.0005"
+                    }
+                  }
+                },
+                {
+                  "nrp-id": 2,
+                  "nrp-link-attributes": {
+                    "bandwidth-value": "2000000000",
+                    "statistics": {
+                      "status": {
+                        "admin-status": {
+                          "status": "ietf-vpn-common:admin-up"
+                        },
+                        "oper-status": {
+                          "status": "ietf-vpn-common:op-up"
+                        }
+                      },
+                      "one-way-available-bandwidth": "500000000",
+                      "one-way-utilized-bandwidth": "1500000000",
+                      "one-way-min-delay": 2000,
+                      "one-way-max-delay": 3500,
+                      "one-way-delay-variation": 600,
+                      "one-way-packet-loss": "0.012"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+</pre>
+</div>
+<figcaption><a href="#figure-17" class="selfRef">Figure 17</a>:
+<a href="#name-example-of-multi-nrp-operat" class="selfRef">Example of Multi-NRP Operational State Monitoring Data</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+</div>
 </section>
 </div>
 <div id="nrps-yang-module-tree">
@@ -3872,10 +4158,10 @@ Standard-Service provides standard service on interface GE0/0/2.<a href="#append
       <h2 id="name-nrps-yang-module-tree">
 <a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-nrps-yang-module-tree" class="section-name selfRef">NRPs YANG Module Tree</a>
       </h2>
-<p id="appendix-B-1"><a href="#fig-tree-nrp" class="auto internal xref">Figure 16</a> shows the full tree diagram of the NRPs YANG model defined
+<p id="appendix-B-1"><a href="#fig-tree-nrp" class="auto internal xref">Figure 18</a> shows the full tree diagram of the NRPs YANG model defined
 in module "ietf-nrp.yang".<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <span id="name-full-tree-of-the-ietf-nrp-y"></span><div id="fig-tree-nrp">
-<figure id="figure-16">
+<figure id="figure-18">
         <div class="alignLeft art-ascii-art art-text artwork" id="appendix-B-2.1">
 <pre>
 =============== NOTE: '\' line wrapping per RFC 8792 ================
@@ -4064,7 +4350,7 @@ ipv6-destination-selector}?
                       +--ro one-way-packet-loss?           decimal64
 </pre>
 </div>
-<figcaption><a href="#figure-16" class="selfRef">Figure 16</a>:
+<figcaption><a href="#figure-18" class="selfRef">Figure 18</a>:
 <a href="#name-full-tree-of-the-ietf-nrp-y" class="selfRef">Full Tree of the ietf-nrp YANG Module</a>
         </figcaption></figure>
 </div>
@@ -4075,10 +4361,10 @@ ipv6-destination-selector}?
       <h2 id="name-nrps-device-yang-module-tre">
 <a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-nrps-device-yang-module-tre" class="section-name selfRef">NRPs Device YANG Module Tree</a>
       </h2>
-<p id="appendix-C-1"><a href="#fig-tree-device" class="auto internal xref">Figure 17</a> shows the full tree diagram of the NRPs device YANG model
+<p id="appendix-C-1"><a href="#fig-tree-device" class="auto internal xref">Figure 19</a> shows the full tree diagram of the NRPs device YANG model
 defined in module "ietf-nrp-device.yang".<a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <span id="name-full-tree-of-the-ietf-nrp-d"></span><div id="fig-tree-device">
-<figure id="figure-17">
+<figure id="figure-19">
         <div class="alignLeft art-ascii-art art-text artwork" id="appendix-C-2.1">
 <pre>
 =============== NOTE: '\' line wrapping per RFC 8792 ================
@@ -4165,7 +4451,7 @@ ipv6-destination-selector}?
               +--rw phb-profile?            leafref
 </pre>
 </div>
-<figcaption><a href="#figure-17" class="selfRef">Figure 17</a>:
+<figcaption><a href="#figure-19" class="selfRef">Figure 19</a>:
 <a href="#name-full-tree-of-the-ietf-nrp-d" class="selfRef">Full Tree of the ietf-nrp-device YANG Module</a>
         </figcaption></figure>
 </div>
@@ -4200,7 +4486,7 @@ ipv6-destination-selector}?
 <div dir="auto" class="left"><span class="org">Comcast</span></div>
 <div class="email">
 <span>Email:</span>
-<a href="mailto:Bin_Wen@://comcast.com" class="email">Bin_Wen@://comcast.com</a>
+<a href="mailto:Bin_Wen@:comcast.com" class="email">Bin_Wen@:comcast.com</a>
 </div>
 </address>
 <address class="vcard">

@@ -1,0 +1,4299 @@
+<!DOCTYPE html>
+<html lang="en" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="Common,Latin" name="scripts">
+<meta content="initial-scale=1.0" name="viewport">
+<title>YANG Data Models for Network Resource Partitions (NRPs)</title>
+<meta content="Bo Wu" name="author">
+<meta content="Dhruv Dhody" name="author">
+<meta content="Vishnu Pavan Beeram" name="author">
+<meta content="Tarek Saad" name="author">
+<meta content="Shaofu Peng" name="author">
+<meta content="
+       RFC 9543 describes a framework for Network Slices in networks built
+from IETF technologies.  In this framework, the network resource
+partition (NRP) is introduced as a collection of network resources
+allocated from the underlay network to carry a specific set of
+Network Slice Service traffic and meet specific Service Level
+Objective (SLO) and Service Level Expectation (SLE) characteristics. 
+       This document defines two YANG data models for Network Resource
+Partitions (NRPs): a network-level model for policy configuration by
+a Network Slice Controller, and a device-level model for
+configuration of individual network elements.  These models enable
+automated provisioning of NRPs in IP/MPLS and Segment Routing (SR)
+networks, supporting scalable realization of RFC 9543 Network Slice
+Services. 
+    " name="description">
+<meta content="xml2rfc 3.35.0" name="generator">
+<meta content="Network Slice" name="keyword">
+<meta content="Network Resource Partition" name="keyword">
+<meta content="NRP" name="keyword">
+<meta content="YANG" name="keyword">
+<meta content="draft-ietf-teas-nrp-yang-latest" name="ietf.draft">
+<!-- Generator version information:
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
+    google-i18n-address 3.1.1
+    intervaltree 3.2.1
+    Jinja2 3.1.6
+    lxml 6.2.1
+    natsort 8.4.0
+    platformdirs 4.14.9
+    pycountry 24.6.1
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
+-->
+<link href="draft-ietf-teas-nrp-yang.xml" rel="alternate" type="application/rfc+xml">
+<link href="#copyright" rel="license">
+<style type="text/css">@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Lora Bold'), local('Lora-Bold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-bold-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('Lora SemiBold'), local('Lora-SemiBold'), url('https://martinthomson.github.io/rfc-css/fonts/lora-semibold-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Oxygen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Oxygen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: italic;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-style: normal;
+  font-weight: 1 1000;
+  src: url('https://martinthomson.github.io/rfc-css/fonts/sofiasanssemicondensed-regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+  --background-color: #fff;
+  --text-color: #222;
+  --title-color: #191919;
+  --link-color: #2a6496;
+  --highlight-color: #f9f9f9;
+  --line-color: #eee;
+  --pilcrow-weak: #ddd;
+  --pilcrow-strong: #bbb;
+  --small-font-size: 14.5px;
+  --font-mono: 'Oxygen Mono', monospace;
+  --font-title: "Sofia Sans Semi Condensed", sans-serif;
+  scrollbar-color: #bbb #eee;
+}
+body {
+  max-width: 600px;
+  margin: 75px auto;
+  padding: 0 5px;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  font: 16px/22px "Lora", serif;
+  scroll-behavior: smooth;
+}
+
+.ears {
+  display: none;
+}
+
+/* headings */
+section {
+  clear: both;
+}
+.section-number {
+  padding-right: 0.5em;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  font-weight: 680;
+  margin: 0.8em 0 0.3em;
+  font-size-adjust: 0.5;
+  color: var(--title-color);
+}
+h1 {
+  &#title {
+    font-size: 32px;
+    line-height: 40px;
+    clear: both;
+    margin: 1.5em 0 0.2em;
+  }
+  &#rfcnum {
+    margin: 1.5em 0 0.2em;
+    & + h1#title {
+      margin: 0.2em 0;
+    }
+  }
+}
+
+h1, h2, h3 {
+  font-size: 22px;
+  line-height: 27px;
+}
+h4, h5, h6 {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+/* general structure */
+.author {
+  padding-bottom: 0.3em;
+  vertical-align: top;
+}
+#abstract+p {
+  font-size: 18px;
+  line-height: 24px;
+  & code, & samp, & tt {
+    font-size: 16px;
+    line-height: 0;
+  }
+}
+
+p {
+  padding: 0;
+  margin: 0.5em 0;
+  text-align: left;
+}
+div {
+  margin: 0;
+}
+.alignRight {
+  margin: 1em 0;
+  &.art-text {
+    background-color: var(--highlight-color);
+    border: 1px solid var(--line-color);
+    border-radius: 3px;
+    padding: 0.5em 1em 0;
+    margin-bottom: 0.5em;
+    & pre {
+      padding: 0;
+      width: auto;
+    }
+  }
+  & > *:first-child {
+    border: none;
+    margin: 0;
+    float: right;
+    clear: both;
+  }
+  & > *:nth-child(2) {
+    clear: both;
+    display: block;
+    border: none;
+  }
+}
+svg {
+  display: block;
+  /* font-family isn't space-separated, but =~ will have to do */
+  &[font-family~="monospace" i], & [font-family~="monospace" i] {
+    font-family: var(--font-mono);
+  }
+}
+.alignCenter {
+  margin: 1em 0;
+  &.art-text {
+    background-color: var(--highlight-color);
+    border: 1px solid var(--line-color);
+    border-radius: 3px;
+    padding: 0.5em 1em 0;
+    margin-bottom: 0.5em;
+    & pre {
+      padding: 0;
+      width: auto;
+    }
+  }
+  & > *:first-child {
+    border: none;
+    /* this isn't optimal, but it's an existence proof.  PrinceXML doesn't
+       support flexbox yet.
+    */
+    display: table;
+    margin: 0 auto;
+  }
+}
+
+/* lists */
+ol, ul {
+  padding: 0;
+  margin: 0 0 0.5em 2em;
+  & :is(ol, ul) {
+    margin-left: 1em;
+  }
+}
+li {
+  margin: 0 0 0.25em 0;
+}
+ul.empty, .ulEmpty {
+  list-style-type: none;
+  & li {
+    margin-top: 0.5em;
+  }
+}
+:is(ul, ol).compact, .ulCompact, .olCompact {
+  margin: 0 0 0 2em;
+  & li {
+    margin: 0;
+    & :first-child { margin-top: 0; }
+    & :last-child { margin-bottom: 0; }
+  }
+}
+
+/* definition lists */
+dl {
+  clear: left;
+  --indent: 3ch;
+  /* --indent: attr(indent ch); not supported in any browser, but we can dream */
+  &.olPercent {
+    --indent: 5ch;
+    & > dt {
+      min-width: calc(var(--indent) - 2ch);
+      float: none;
+    }
+  }
+
+  dl > dd > & {
+    margin-top: 0.5em;
+    margin-bottom: 0;
+  }
+
+  &:not(.dlNewline) > dt {
+    float: left;
+    margin-right: 2ch;
+    min-width: 8ch;
+  }
+  & > dd {
+    margin-bottom: .8em;
+    margin-left: var(--indent) !important; /* stupid element overrides */
+    min-height: 2ex;
+  }
+}
+:is(dl.compact, .dlCompact) > dd {
+  margin-bottom: 0;
+  & > :is(:first-child, .break:first-child + *) {
+    margin-top: 0;
+  }
+  & > :is(:last-child) {
+    margin-bottom: 0;
+  }
+}
+:is(dd, span).break {
+  display: none;
+}
+
+/* links */
+a {
+  text-decoration: none;
+  &[href] {
+    color: var(--link-color);
+    &:hover { text-decoration: underline; }
+    &.selfRef {
+      color: var(--text-color);
+      &:hover {
+        text-decoration: none;
+        background-color: var(--highlight-color);
+      }
+    }
+  }
+}
+.iref + a[href].internal {
+  color: var(--text-color);
+}
+a.xref:is(.cite, .auto), :is(#status-of-memo, #copyright) a {
+  white-space: nowrap;
+}
+
+/* Figures */
+tt, code, pre {
+  background-color: var(--highlight-color);
+  font: 14px/22px var(--font-mono);
+}
+tt, code {
+  /* changing the font for inline elements leads to different ascender
+     and descender heights; as we want to retain baseline alignment,
+     remove leading to avoid altering the final height of lines
+     note: this fails if these blocks take an entire line,
+     a different solution would be great */
+  line-height: 0;
+}
+:is(h1, h2, h3, h4, h5, h6) :is(tt, code) {
+  font-size: 84%;
+}
+pre {
+  border: 1px solid var(--line-color);
+  font-size: 13.5px;
+  line-height: 16px;
+  letter-spacing: -0.2px;
+  margin: 5px;
+  padding: 5px;
+}
+img {
+  max-width: 100%;
+}
+figure {
+  margin: 0.5em 0;
+  padding: 0;
+  & blockquote {
+    margin: 0.8em 0.4em 0.4em;
+  }
+}
+figcaption, caption {
+  font-style: italic;
+  margin: 0.5em 1.5em;
+  text-align: left;
+  caption-side: bottom;
+}
+@media screen {
+  /* Auto-collapse boilerplate. */
+  :is(#status-of-memo, #copyright) {
+    & p {
+      margin: -2px 0;
+      max-height: 0;
+      transition: max-height 2s ease, margin 0.5s ease 0.5s;
+      overflow: hidden;
+    }
+    &:hover p,
+    & h2:target ~ p {
+      margin: 0.5em 0;
+      max-height: 500px;
+      overflow: auto;
+    }
+  }
+  pre, svg {
+    display: inline-block;
+    /* In the horizontal direction, sometimes people make over-sized figures.
+       Scrollbars for those is therefore necessary: auto adds them as necessary..
+       In the vertical direction, the line-height can combine with the font
+       asender/descender height to produce scrollbars: hidden avoids that. */
+    overflow: auto hidden;
+  }
+  pre {
+    max-width: 100%;
+    width: calc(100% - 22px - 1em);
+  }
+  svg {
+    max-width: calc(100% - 22px - 1em);
+  }
+  figure pre {
+    display: block;
+    width: calc(100% - 25px);
+  }
+  :is(pre, svg) + .pilcrow {
+    display: inline-block;
+    vertical-align: text-bottom;
+    padding-bottom: 8px;
+  }
+}
+
+/* aside, blockquote */
+aside, blockquote {
+  margin-left: 0;
+  padding: 0 2em;
+  font-style: italic;
+}
+blockquote {
+  margin: 1em 0;
+  border-left: 2px var(--pilcrow-strong) solid;
+}
+cite {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+
+/* tables */
+table {
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  &.right { margin-left: auto; }
+  &.center { margin-left: auto; margin-right: auto; }
+  &.left { margin-right: auto; }
+  & .text-left { text-align: left; }
+  & .text-center { text-align: center; }
+  & .text-right { text-align: right; }
+  & caption {
+    margin: 0;
+    padding: 3px 0 3px 1em;
+  }
+  & p { margin: 0; }
+}
+
+thead, tbody {
+  border: 1px solid var(--line-color);
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 10px;
+}
+th {
+  background-color: var(--line-color);
+}
+:is(tr:nth-child(2n), thead+tbody > tr:nth-child(2n+1)) > td {
+  background-color: var(--background-color);
+}
+:is(tr:nth-child(2n+1), thead+tbody > tr:nth-child(2n)) > td {
+  background-color: var(--highlight-color);
+}
+
+/* pilcrow */
+a.pilcrow {
+  margin-left: 3px;
+  opacity: 0.2;
+  user-select: none;
+  &[href] {
+    color: var(--pilcrow-weak);
+    &:hover { text-decoration: none; }
+  }
+  @media not print {
+    :hover > &, &:focus {
+      opacity: 1;
+    }
+    &[href]:hover {
+      color: var(--pilcrow-strong);
+      background-color: transparent;
+    }
+  }
+  @media print {
+    display: none;
+  }
+}
+
+/* misc */
+hr {
+  border: 0;
+  border-top: 1px solid var(--line-color);
+}
+.bcp14 {
+  font-variant: small-caps;
+  font-weight: 600;
+  font-size: var(--small-font-size);
+}
+.role {
+  font-variant: all-small-caps;
+}
+sub, sup {
+  line-height: 1;
+  font-size: 80%;
+}
+
+/* info block */
+#identifiers {
+  margin: 0;
+  font-size: var(--small-font-size);
+  line-height: 18px;
+  --identifier-width: 15ch;
+  & dt {
+    width: var(--identifier-width);
+    min-width: var(--identifier-width);
+    clear: left;
+    float: left;
+    text-align: right;
+    margin-right: 1ch;
+  }
+  & dd {
+    margin: 0;
+    margin-left: calc(1em + var(--identifier-width)) !important;
+    min-width: 5em;
+  }
+  & .authors {
+    & .author {
+      display: inline-block;
+      margin-right: 1.5em;
+    }
+    & .org {
+      font-style: italic;
+    }
+  }
+}
+
+/* The prepared/rendered info at the very bottom of the page */
+.docInfo {
+  color: #999;
+  font-size: 0.9em;
+  font-style: italic;
+  margin-top: 2em;
+  & .prepared {
+    float: right;
+  }
+}
+
+/* table of contents */
+#toc {
+  padding: 0.75em 0 2em 0;
+  margin-bottom: 1em;
+
+  & nav {
+    & ul {
+      margin: 0 0.5em 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    & li {
+      line-height: 1.3em;
+      margin: 2px 0;
+      padding-left: 1.2em;
+      text-indent: -1.2em;
+    }
+  }
+  & a.xref {
+    white-space: normal;
+  }
+}
+
+.references {
+  & > dt {
+    text-align: right;
+    font-weight: bold;
+    min-width: 10ch;
+    margin-right: 1.5ch;
+    &:target::before {
+      content: "⇒";
+      margin: 0 10px 0 -25px;
+    }
+  }
+  & > dd {
+    margin-left: 12ch !important;
+    overflow: visible;
+    & .refInstance {
+      margin-bottom: 0.8em;
+    }
+    & .ascii {
+      margin-bottom: 0.25em;
+    }
+  }
+}
+
+#rfc\.index\.index + ul {
+  margin-left: 0;
+}
+
+/* authors */
+address.vcard {
+  font-style: normal;
+  max-width: 20em;
+  margin: 1em auto 1em 0;
+
+  & .nameRole {
+    font-weight: 700;
+    margin-left: 0;
+  }
+  & .label {
+    margin: 0.5em 0;
+  }
+  & .type {
+    display: none;
+  }
+  & .alternative-contact {
+    margin: 0.5em 0 0.25em 0;
+  }
+  & .non-ascii {
+    margin: 0 0 0 2em;
+  }
+  & div.left {
+    text-align: left;
+  }
+  & div.right {
+    text-align: right;
+  }
+}
+
+hr.addr {
+  border-top: 1px dashed;
+  margin: 0;
+  color: #ddd;
+  max-width: calc(100% - 16px);
+}
+@media (min-width: 500px) {
+  #authors-addresses {
+    & > section {
+      column-count: 2;
+      column-gap: 20px;
+    }
+    & > section > h2 {
+      column-span: all;
+    }
+    /* hack for break-inside: avoid-column */
+    & address {
+      display: inline-block;
+      break-inside: avoid-column;
+    }
+  }
+}
+
+/* Comments */
+.rfcEditorRemove {
+  & p:first-of-type {
+    font-style: italic;
+  }
+}
+.cref {
+  background-color: rgba(249, 232, 105, 0.3);
+  padding: 2px 4px;
+}
+.crefSource {
+  font-style: italic;
+}
+
+@media screen {
+  #toc {
+    & nav {
+      font-family: var(--font-title);
+      font-weight: 360;
+      & > ul { margin-bottom: 2em; }
+      & ul {
+        margin: 0 0 0 4px;
+        & :is(p, li) {
+          margin: 2px 0;
+        }
+      }
+    }
+    & a.toplink {
+      float: right;
+    }
+  }
+}
+@media not screen {
+  #toc a.toplink {
+    display: none;
+  }
+}
+
+
+/* TOC layout for smaller screens */
+@media screen and (max-width: 929px) {
+  #toc {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    padding: 1px 0 0 0;
+    margin: 0;
+    border-bottom: 1px solid #ccc;
+    opacity: 0.6;
+    & h2 {
+      margin: 0;
+      padding: 2px 0 2px 6px;
+      padding-right: 1em;
+      font-size: 18px;
+      line-height: 24px;
+      min-width: 190px;
+      text-align: right;
+      background-color: #444;
+      color: white;
+      cursor: pointer;
+      &::before { /* css hamburger */
+        float: right;
+        position: relative;
+        width: 1em;
+        height: 1px;
+        left: -164px;
+        margin: 8px 0 0 0;
+        background: white none repeat scroll 0 0;
+        box-shadow: 0 4px 0 0 white, 0 8px 0 0 white;
+        content: "";
+      }
+    }
+    & nav {
+      display: none;
+      background-color: var(--background-color);
+      padding: 0.5em 1em 1em;
+      overflow: auto;
+      overscroll-behavior: contain;
+      height: calc(100vh - 48px);
+      border-left: 1px solid #ddd;
+    }
+    &.active {
+      opacity: 1;
+      & nav { display: block; }
+    }
+    /* Make the collapsed ToC header render white on gray also when it's a link */
+    & h2 a,
+    & h2 a:is(:link, :focus, :hover),
+    & a.toplink,
+    & a.toplink:hover {
+      color: white;
+      background-color: #444;
+      text-decoration: none;
+    }
+    & a.toplink {
+      margin: 2px 0.5em 0;
+    }
+  }
+}
+
+/* TOC layout for wide screens */
+@media screen and (min-width: 930px) {
+  body {
+    padding-right: 360px;
+    padding-right: calc(min(180px + 20%, 500px));
+  }
+  #toc {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    right: calc(50vw - 480px);
+    width: 312px;
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+    & h2 {
+      margin: 0;
+      padding: 0.25em 1em 1em 0;
+    }
+    & nav {
+      display: block;
+      height: calc(90vh - 84px);
+      bottom: 0;
+      padding: 0.5em 0 2em;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    & a.toplink {
+      margin: 8px 0.5em 0;
+    }
+  }
+  img { /* future proofing */
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* pagination */
+@media print {
+  body {
+    width: 100%;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  #n-copyright-notice {
+    border-bottom: none;
+  }
+  #toc {
+    page-break-before: always;
+    border-top: none;
+    padding-top: 0;
+  }
+  #n-introduction {
+    page-break-before: always;
+  }
+  figure, pre, .vcard {
+    page-break-inside: avoid;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  :is(h2, h3, h4, h5, h6)+*, dd {
+    page-break-before: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 10pt;
+  }
+  table {
+    border: 1px solid #ddd;
+  }
+  td {
+    border-top: 1px solid #ddd;
+  }
+}
+
+@page :first {
+  padding-top: 0;
+  @top-left {
+    content: normal;
+    border: none;
+  }
+  @top-center {
+    content: normal;
+    border: none;
+  }
+  @top-right {
+    content: normal;
+    border: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin-bottom: 45mm;
+  padding-top: 20px;
+}
+
+/* Dark mode. */
+@media (prefers-color-scheme: dark) {
+:root {
+  --background-color: #121212;
+  --text-color: #f0f0f0;
+  --title-color: #fff;
+  --link-color: #4da4f0;
+  --highlight-color: #282828;
+  --line-color: #444;
+  --pilcrow-weak: #444;
+  --pilcrow-strong: #666;
+  scrollbar-color: #777 #333;
+}
+}
+
+/* SVG Trick: a prefix match works because only black and white are allowed */
+svg {
+  & :is([stroke="black"], [stroke^="#000"]) {
+    stroke: var(--text-color);
+  }
+  & :is([stroke="white"], [stroke^="#fff"]) {
+    stroke: var(--background-color);
+  }
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
+    fill: var(--text-color);
+  }
+  & :is([fill="white"], [fill^="#fff"]) {
+    fill: var(--background-color);
+  }
+}
+</style>
+
+</head>
+<body class="xml2rfc">
+<table class="ears">
+<thead><tr>
+<td class="left">Internet-Draft</td>
+<td class="center">NRPs YANG</td>
+<td class="right">December 2026</td>
+</tr></thead>
+<tfoot><tr>
+<td class="left">Wu, et al.</td>
+<td class="center">Expires 14 June 2027</td>
+<td class="right">[Page]</td>
+</tr></tfoot>
+</table>
+<div id="external-metadata" class="document-information"></div>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">Workgroup:</dt>
+<dd class="workgroup">Traffic Engineering Architecture and Signaling</dd>
+<dt class="label-internet-draft">Internet-Draft:</dt>
+<dd class="internet-draft">draft-ietf-teas-nrp-yang-latest</dd>
+<dt class="label-published">Published:</dt>
+<dd class="published">
+<time datetime="2026-12-11" class="published">11 December 2026</time>
+    </dd>
+<dt class="label-intended-status">Intended Status:</dt>
+<dd class="intended-status">Standards Track</dd>
+<dt class="label-expires">Expires:</dt>
+<dd class="expires"><time datetime="2027-06-14">14 June 2027</time></dd>
+<dt class="label-authors">Authors:</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">B. Wu</div>
+<div class="org">Huawei Technologies</div>
+</div>
+<div class="author">
+      <div class="author-name">D. Dhody</div>
+<div class="org">Huawei Technologies</div>
+</div>
+<div class="author">
+      <div class="author-name">V. P. Beeram</div>
+<div class="org">Juniper Networks</div>
+</div>
+<div class="author">
+      <div class="author-name">T. Saad</div>
+<div class="org">Cisco Systems</div>
+</div>
+<div class="author">
+      <div class="author-name">S. Peng</div>
+<div class="org">ZTE Corporation</div>
+</div>
+</dd>
+</dl>
+</div>
+<h1 id="title">YANG Data Models for Network Resource Partitions (NRPs)</h1>
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
+<p id="section-abstract-1">RFC 9543 describes a framework for Network Slices in networks built
+from IETF technologies.  In this framework, the network resource
+partition (NRP) is introduced as a collection of network resources
+allocated from the underlay network to carry a specific set of
+Network Slice Service traffic and meet specific Service Level
+Objective (SLO) and Service Level Expectation (SLE) characteristics.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">This document defines two YANG data models for Network Resource
+Partitions (NRPs): a network-level model for policy configuration by
+a Network Slice Controller, and a device-level model for
+configuration of individual network elements.  These models enable
+automated provisioning of NRPs in IP/MPLS and Segment Routing (SR)
+networks, supporting scalable realization of RFC 9543 Network Slice
+Services.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+</section>
+<section class="note rfcEditorRemove" id="section-note.1">
+      <h2 id="name-about-this-document">
+<a href="#name-about-this-document" class="section-name selfRef">About This Document</a>
+      </h2>
+<p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">
+        Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-ietf-teas-nrp-yang/">https://datatracker.ietf.org/doc/draft-ietf-teas-nrp-yang/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-3">
+        Discussion of this document takes place on the
+        Traffic Engineering Architecture and Signaling Working Group mailing list (<span><a href="mailto:teas@ietf.org">mailto:teas@ietf.org</a></span>),
+        which is archived at <span><a href="https://mailarchive.ietf.org/arch/browse/teas/">https://mailarchive.ietf.org/arch/browse/teas/</a></span>.
+        Subscribe at <span><a href="https://www.ietf.org/mailman/listinfo/teas/">https://www.ietf.org/mailman/listinfo/teas/</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
+        </h2>
+<p id="section-boilerplate.1-1">
+        This Internet-Draft is submitted in full conformance with the
+        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">
+        Internet-Drafts are working documents of the Internet Engineering Task
+        Force (IETF). Note that other groups may also distribute working
+        documents as Internet-Drafts. The list of current Internet-Drafts is
+        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">
+        Internet-Drafts are draft documents valid for a maximum of six months
+        and may be updated, replaced, or obsoleted by other documents at any
+        time. It is inappropriate to use Internet-Drafts as reference
+        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">
+        This Internet-Draft will expire on 14 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document. Code Components extracted from this
+            document must include Revised BSD License text as described in
+            Section 4.e of the Trust Legal Provisions and are provided without
+            warranty as described in the Revised BSD License.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="toc">
+<section id="section-toc.1">
+        <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">Table of Contents</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-nrp-data-models" class="internal xref">NRP Data Models</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
+                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-models-usage" class="internal xref">Models Usage</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-nrps-instantiation" class="internal xref">NRPs Instantiation</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.1">
+                    <p id="section-toc.1-1.3.2.2.2.1.1"><a href="#section-3.2.1" class="auto internal xref">3.2.1</a>.  <a href="#name-resource-reservation" class="internal xref">Resource Reservation</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.2">
+                    <p id="section-toc.1-1.3.2.2.2.2.1"><a href="#section-3.2.2" class="auto internal xref">3.2.2</a>.  <a href="#name-nrp-selector-identifier-nrp" class="internal xref">NRP Selector Identifier (NRP Selector ID)</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.3">
+                    <p id="section-toc.1-1.3.2.2.2.3.1"><a href="#section-3.2.3" class="auto internal xref">3.2.3</a>.  <a href="#name-per-hop-behavior-phb" class="internal xref">Per-Hop Behavior (PHB)</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.4">
+                    <p id="section-toc.1-1.3.2.2.2.4.1"><a href="#section-3.2.4" class="auto internal xref">3.2.4</a>.  <a href="#name-nrp-topology" class="internal xref">NRP Topology</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
+                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-nrps-monitoring" class="internal xref">NRPs Monitoring</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
+                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-nrps-device-model-descripti" class="internal xref">NRPs Device Model Description</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-nrps-yang-module" class="internal xref">NRPs YANG Module</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-nrps-device-yang-module" class="internal xref">NRPs Device YANG Module</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-scalability-considerations" class="internal xref">Scalability Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-examples" class="internal xref">Examples</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
+                <p id="section-toc.1-1.11.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-network-level-nrp-policy-wi" class="internal xref">Network-Level NRP Policy with Hybrid Partition Example</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
+                <p id="section-toc.1-1.11.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-network-level-nrp-policy-wit" class="internal xref">Network-Level NRP Policy with Control-Plane Partition Example</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
+                <p id="section-toc.1-1.11.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-device-level-nrp-policy-exa" class="internal xref">Device-Level NRP Policy Example</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-nrps-yang-module-tree" class="internal xref">NRPs YANG Module Tree</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-nrps-device-yang-module-tre" class="internal xref">NRPs Device YANG Module Tree</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+<div id="introduction">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
+      </h2>
+<p id="section-1-1"><span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span> describes a framework for Network Slices in networks built
+from IETF technologies.  As specified in Section 7.4 of <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span>, an
+NRP is a collection of resources identified in the underlay network
+to support the RFC 9543 Network Slice Service to meet the slice
+Service Level Objectives (SLOs) and Service Level Expectations (SLEs)
+characteristics and network scalability.  This document follows the
+Network Slice Service defined in <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span>, and all references to
+"Network Slice" refer to that same context.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">Considering the NRPs realizations in IP/MPLS and Segment Routing (SR)
+networks, <span>[<a href="#I-D.ietf-teas-ns-ip-mpls" class="cite xref">I-D.ietf-teas-ns-ip-mpls</a>]</span> and
+<span>[<a href="#I-D.ietf-teas-nrp-scalability" class="cite xref">I-D.ietf-teas-nrp-scalability</a>]</span> describe NRP mechanisms of control
+plane, data plane, and management plane to provide specific
+forwarding treatment (scheduling, drop policy, resource usage) to the
+Slice Service packets associated with an NRP.  Specifically, for
+instantiation of the device-specific and network wide NRPs,
+Section 3.5 of <span>[<a href="#I-D.ietf-teas-ns-ip-mpls" class="cite xref">I-D.ietf-teas-ns-ip-mpls</a>]</span> introduces the construct of
+NRP Policy.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">Based on these descriptions of NRP, this document defines two YANG
+modules:<a href="#section-1-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-1-4.1">
+          <p id="section-1-4.1.1">ietf-nrp: A network-level model used by a Network Slice Controller
+(NSC) (defined in Section 6.3 of <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span>) to manage NRP instances
+for Network Slice Service realizations.  This is a network
+configuration model according to the YANG model classification of
+<span>[<a href="#RFC8309" class="cite xref">RFC8309</a>]</span>.<a href="#section-1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-1-4.2">
+          <p id="section-1-4.2.1">ietf-nrp-device: A device-level model used by a network controller
+to set NRP parameters on an individual device, including device-
+specific interface configurations.  This is a device configuration
+model by the classification.<a href="#section-1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-1-5">The NRPs models conform to the Network Management Datastore
+Architecture (NMDA) <span>[<a href="#RFC8342" class="cite xref">RFC8342</a>]</span> and are designed to support both
+configuration and operational state retrieval.<a href="#section-1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="conventions-and-definitions">
+<section id="section-2">
+      <h2 id="name-conventions-and-definitions">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
+      </h2>
+<p id="section-2-1">The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL
+NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED",
+"MAY", and "OPTIONAL" in this document are to be interpreted as
+described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
+appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">The following terms are defined in <span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span>, <span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>, and
+<span>[<a href="#RFC8345" class="cite xref">RFC8345</a>]</span> and are used in this specification:<a href="#section-2-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-2-3.1">
+          <p id="section-2-3.1.1">configuration data<a href="#section-2-3.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-3.2">
+          <p id="section-2-3.2.1">state data<a href="#section-2-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-3.3">
+          <p id="section-2-3.3.1">augment<a href="#section-2-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-3.4">
+          <p id="section-2-3.4.1">data model<a href="#section-2-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-3.5">
+          <p id="section-2-3.5.1">data node<a href="#section-2-3.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-2-3.6">
+          <p id="section-2-3.6.1">network topology<a href="#section-2-3.6.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-2-4">The terminology for describing YANG data models is found in
+<span>[<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>.  The tree diagram used in this document follows the
+notation defined in <span>[<a href="#RFC8340" class="cite xref">RFC8340</a>]</span>.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-5">Additionally, this document uses the following terms:<a href="#section-2-5" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-2-6">
+        <dt id="section-2-6.1">Network Resource Partition (NRP):</dt>
+        <dd style="margin-left: 1.5em" id="section-2-6.2">
+          <p id="section-2-6.2.1">A collection of network resources allocated from the underlay
+network to support one or more RFC 9543 Network Slice Services,
+meeting specific SLO/SLE requirements.  Defined in Section 7.1 of
+<span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span>.<a href="#section-2-6.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-6.3">NRP Policy:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-6.4">
+          <p id="section-2-6.4.1">A configuration construct that specifies the rules for creating and
+maintaining an NRP, including resource allocation, selector
+identification, and topology association.<a href="#section-2-6.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-6.5">NRP Instance:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-6.6">
+          <p id="section-2-6.6.1">The operational realization of an NRP Policy on network devices,
+representing the actual allocated resources and configured
+forwarding behaviors.<a href="#section-2-6.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-6.7">NRP Selector ID:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-6.8">
+          <p id="section-2-6.8.1">A data plane identifier used by network devices to classify packets
+belonging to a specific NRP and apply the corresponding forwarding
+treatment.<a href="#section-2-6.8.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-6.9">PHB Profile:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-6.10">
+          <p id="section-2-6.10.1">A named set of Per-Hop Behavior parameters that define the
+forwarding treatment (e.g., scheduling, drop policy) for packets
+associated with an NRP.  Profiles are locally defined by the network
+operator.<a href="#section-2-6.10.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-6.11">NRP-Enabled Device:</dt>
+        <dd style="margin-left: 1.5em" id="section-2-6.12">
+          <p id="section-2-6.12.1">A network element that supports NRP data plane identification and
+resource partitioning mechanisms.<a href="#section-2-6.12.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-2-6.13">Network Slice Controller (NSC):</dt>
+        <dd style="margin-left: 1.5em" id="section-2-6.14">
+          <p id="section-2-6.14.1">A functional component responsible for translating Network Slice
+Service requests into network configuration, including NRP
+management.  Defined in Section 6.3 of <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span>.<a href="#section-2-6.14.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="nrp-data-models">
+<section id="section-3">
+      <h2 id="name-nrp-data-models">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-nrp-data-models" class="section-name selfRef">NRP Data Models</a>
+      </h2>
+<div id="models-usage">
+<section id="section-3.1">
+        <h3 id="name-models-usage">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-models-usage" class="section-name selfRef">Models Usage</a>
+        </h3>
+<p id="section-3.1-1">As defined in Section 7.1 of <span>[<a href="#RFC9543" class="cite xref">RFC9543</a>]</span>, the Network Slice Controller
+(NSC) can determine which specific connectivity constructs from one
+or more slices could be grouped together upon Slice Service requests.
+This could be based on a specific set of SLOs and SLEs, or on any
+administrative or operational policy.  The NSC can further map these
+connectivity constructs onto an NRP.  It also constructs and
+distributes the network wide consistent NRP model to the relevant
+controllers, and in turn the controllers distribute the NRP device
+model to the NRP-enabled devices in the underlay network. <a href="#fig-arch" class="auto internal xref">Figure 1</a>
+shows the interfaces to which the two models are applied.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<span id="name-models-and-interfaces"></span><div id="fig-arch">
+<figure id="figure-1">
+          <div id="section-3.1-2.1">
+            <div class="alignLeft art-svg artwork" id="section-3.1-2.1.1">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="400" width="432" viewBox="0 0 432 400" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+                <path d="M 8,32 L 8,64" fill="none" stroke="black"></path>
+                <path d="M 8,128 L 8,160" fill="none" stroke="black"></path>
+                <path d="M 8,240 L 8,272" fill="none" stroke="black"></path>
+                <path d="M 8,352 L 8,384" fill="none" stroke="black"></path>
+                <path d="M 168,112 L 168,120" fill="none" stroke="black"></path>
+                <path d="M 168,192 L 168,232" fill="none" stroke="black"></path>
+                <path d="M 168,304 L 168,344" fill="none" stroke="black"></path>
+                <path d="M 352,32 L 352,64" fill="none" stroke="black"></path>
+                <path d="M 352,128 L 352,160" fill="none" stroke="black"></path>
+                <path d="M 352,240 L 352,272" fill="none" stroke="black"></path>
+                <path d="M 392,352 L 392,384" fill="none" stroke="black"></path>
+                <path d="M 8,32 L 352,32" fill="none" stroke="black"></path>
+                <path d="M 8,64 L 352,64" fill="none" stroke="black"></path>
+                <path d="M 8,128 L 352,128" fill="none" stroke="black"></path>
+                <path d="M 8,160 L 352,160" fill="none" stroke="black"></path>
+                <path d="M 8,240 L 352,240" fill="none" stroke="black"></path>
+                <path d="M 8,272 L 352,272" fill="none" stroke="black"></path>
+                <path d="M 8,352 L 392,352" fill="none" stroke="black"></path>
+                <path d="M 8,384 L 392,384" fill="none" stroke="black"></path>
+                <polygon class="arrowhead" points="176,344 164,338.4 164,349.6" fill="black" transform="rotate(90,168,344)"></polygon>
+                <polygon class="arrowhead" points="176,232 164,226.4 164,237.6" fill="black" transform="rotate(90,168,232)"></polygon>
+                <polygon class="arrowhead" points="176,120 164,114.4 164,125.6" fill="black" transform="rotate(90,168,120)"></polygon>
+                <g class="text">
+                  <text x="52" y="52">Customer</text>
+                  <text x="140" y="52">higher-level</text>
+                  <text x="232" y="52">operation</text>
+                  <text x="300" y="52">system</text>
+                  <text x="168" y="84">A</text>
+                  <text x="168" y="100">|</text>
+                  <text x="208" y="100">Network</text>
+                  <text x="264" y="100">Slice</text>
+                  <text x="320" y="100">Service</text>
+                  <text x="392" y="100">Interface</text>
+                  <text x="60" y="148">IETF</text>
+                  <text x="112" y="148">Network</text>
+                  <text x="168" y="148">Slice</text>
+                  <text x="236" y="148">Controller</text>
+                  <text x="304" y="148">(NSC)</text>
+                  <text x="168" y="180">A</text>
+                  <text x="208" y="196">Network</text>
+                  <text x="296" y="196">Configuration</text>
+                  <text x="392" y="196">Interface</text>
+                  <text x="224" y="212">(e.g.,NRP</text>
+                  <text x="292" y="212">Model)</text>
+                  <text x="128" y="260">Network</text>
+                  <text x="216" y="260">Controller(s)</text>
+                  <text x="168" y="292">A</text>
+                  <text x="204" y="308">Device</text>
+                  <text x="288" y="308">Configuration</text>
+                  <text x="384" y="308">Interface</text>
+                  <text x="224" y="324">(e.g.,NRP</text>
+                  <text x="292" y="324">Device</text>
+                  <text x="348" y="324">Model)</text>
+                  <text x="180" y="372">Underlay</text>
+                  <text x="248" y="372">Network</text>
+                </g>
+              </svg><a href="#section-3.1-2.1.1" class="pilcrow">¶</a>
+</div>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-models-and-interfaces" class="selfRef">Models and Interfaces</a>
+          </figcaption></figure>
+</div>
+<p id="section-3.1-3">The general operations of NRPs are as follows:<a href="#section-3.1-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.1-4.1">
+            <p id="section-3.1-4.1.1">NRPs instantiation: Depending on the Slice Service types, network
+resources status, and also the operator's policies, there can be at
+least two approaches.  One method is to create an NRP instance
+before the network controller processes a Network Slice Service
+request.  Another one is that the network controller may decide
+creating an NRP instance while implementing the Network Slice
+Service request.<a href="#section-3.1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-4.2">
+            <p id="section-3.1-4.2.1">NRPs modification: When the capacity of an existing NPR link is
+close to maximum capacity, the bandwidth of the link could be
+increased.  And when an NRP links or nodes resources are
+insufficient, new NRP links and nodes could be added.<a href="#section-3.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-4.3">
+            <p id="section-3.1-4.3.1">NRPs Deletion: If an NSC determines that no Slice Service is using
+an NRP, the NSC can delete the NRP instance.  Another example is
+when it is necessary to merge NRPs.<a href="#section-3.1-4.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.1-4.4">
+            <p id="section-3.1-4.4.1">NRPs Monitoring: The NSC can use the NRPs model to track and
+monitor NRPs resource status and usage.<a href="#section-3.1-4.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="nrps-instantiation">
+<section id="section-3.2">
+        <h3 id="name-nrps-instantiation">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-nrps-instantiation" class="section-name selfRef">NRPs Instantiation</a>
+        </h3>
+<p id="section-3.2-1">An NRP Policy is a configuration construct that specifies the rules
+for creating and maintaining a Network Resource Partition.  It
+defines how network resources are allocated, how traffic is
+identified, which topology is used, and what forwarding treatment is
+applied.  These rules apply to both device-level and network-level
+configurations.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">An NRP Policy includes the following key components:<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-3.2-3">
+<li id="section-3.2-3.1">
+            <p id="section-3.2-3.1.1">Topology customization rules: Determine the set of nodes, links,
+and network functions that belong to the NRP.<a href="#section-3.2-3.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-3.2-3.2">
+            <p id="section-3.2-3.2.1">Data plane rules: Specify the NRP selector ID, QoS profiles, and
+bandwidth reservations for traffic identification and forwarding
+treatment.<a href="#section-3.2-3.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-3.2-3.3">
+            <p id="section-3.2-3.3.1">Control plane rules: Define resource reservation, resource
+sharing, reservation preferences policy, etc.<a href="#section-3.2-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-3.2-4">NRP Policies support three resource partition modes:<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<ol start="1" type="a" class="normal type-a" id="section-3.2-5">
+<li id="section-3.2-5.1">
+            <p id="section-3.2-5.1.1">Data Plane Partition: Physical network resources (e.g.,
+bandwidth) are partitioned on network devices.  Devices enable
+NRP data plane mechanisms to apply Per-Hop Behavior (PHB) to
+packets.<a href="#section-3.2-5.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-3.2-5.2">
+            <p id="section-3.2-5.2.1">Control Plane Partition: Resource reservation state for each NRP
+is maintained in NRP-aware TE devices or network controllers,
+without physical resource isolation.<a href="#section-3.2-5.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-3.2-5.3">
+            <p id="section-3.2-5.3.1">Hybrid Partition: Combines both data plane and control plane
+partitioning for full resource isolation and stateful management.<a href="#section-3.2-5.3.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-3.2-6">All modes require NRP topology specification.  Modes (a) and (c)
+require NRP selector identification for packet classification.  Modes
+(b) and (c) require distributed or centralized resource reservation
+management.  When IGP routing is used with mode (c), NRP-aware IGP
+extensions may be employed for scalability.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
+<p id="section-3.2-7">For further implementation considerations, the concepts align with
+the NRP mechanisms described in <span>[<a href="#I-D.ietf-teas-ns-ip-mpls" class="cite xref">I-D.ietf-teas-ns-ip-mpls</a>]</span> and
+<span>[<a href="#I-D.ietf-teas-nrp-scalability" class="cite xref">I-D.ietf-teas-nrp-scalability</a>]</span>.<a href="#section-3.2-7" class="pilcrow">¶</a></p>
+<p id="section-3.2-8">The high-level model structure of NRP policy as modeled in this
+document is shown in <a href="#fig-structure" class="auto internal xref">Figure 2</a>:<a href="#section-3.2-8" class="pilcrow">¶</a></p>
+<span id="name-nrp-policy-subtree-high-lev"></span><div id="fig-structure">
+<figure id="figure-2">
+          <div class="alignLeft art-text artwork" id="section-3.2-9.1">
+<pre>
+module: ietf-nrp
+  augment /nw:networks:
+    +--rw nrp-policies
+       +--rw qos-profiles
+       |  +--rw phb-profile-identifier* [id]
+       |        ...
+       +--rw nrp-policy* [name]
+          +--rw name                    string
+          +--rw nrp-id?                 uint32
+          +--rw mode?                   identityref
+          +--rw resource-reservation
+          |     ...
+          +--rw selector-id
+          |     ...
+          +--rw phb-profile?            leafref
+          +--rw topology
+                ...
+</pre>
+</div>
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
+<a href="#name-nrp-policy-subtree-high-lev" class="selfRef">NRP Policy Subtree High-Level Structure</a>
+          </figcaption></figure>
+</div>
+<p id="section-3.2-10">The "networks" container from the "ietf-network" module <span>[<a href="#RFC8345" class="cite xref">RFC8345</a>]</span>
+provides a placeholder for an inventory of nodes in the network.
+This container is augmented to include a set of NRP policies.<a href="#section-3.2-10" class="pilcrow">¶</a></p>
+<p id="section-3.2-11">The "qos-profiles" container provides a list of PHB policy profile
+entries.  Each of these entries can be referenced by one or more
+NRPs.  A "phb-profile-identifier" entry can have a reference to a
+standard PHB profile available on the device or the network
+controller.<a href="#section-3.2-11" class="pilcrow">¶</a></p>
+<p id="section-3.2-12">The "nrp-policies" container includes a list of NRP policies.  Each
+"nrp-policy" entry is identified by a name and holds the set of
+attributes needed to instantiate an NRP.<a href="#section-3.2-12" class="pilcrow">¶</a></p>
+<p id="section-3.2-13">The description of the "nrp-policies" data nodes are as follows, and
+the other key elements of each nrp-policy entry are discussed in the
+following sub-sections.<a href="#section-3.2-13" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.2-14.1">
+            <p id="section-3.2-14.1.1">"nrp-id": Is an identifier that is used to uniquely identify an
+NRP instance within an NSC network scope, which is created by the
+enforcement of the "nrp-policy".<a href="#section-3.2-14.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-3.2-14.2">
+            <p id="section-3.2-14.2.1">"mode": Refers to control plane partition, data plane partition,
+or hybrid partition.<a href="#section-3.2-14.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<div id="resource-reservation">
+<section id="section-3.2.1">
+          <h4 id="name-resource-reservation">
+<a href="#section-3.2.1" class="section-number selfRef">3.2.1. </a><a href="#name-resource-reservation" class="section-name selfRef">Resource Reservation</a>
+          </h4>
+<p id="section-3.2.1-1">The "resource-reservation" container specifies bidirectional
+bandwidth allocation for an NRP, expressed as either an absolute
+value or a percentage of link capacity.  While currently limited to
+bandwidth, the container is designed to accommodate future extensions
+such as resource sharing or protection mechanisms described in
+<span>[<a href="#I-D.ietf-teas-ns-ip-mpls" class="cite xref">I-D.ietf-teas-ns-ip-mpls</a>]</span>.<a href="#section-3.2.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.1-2">The bandwidth reservation specified at the policy level serves as a
+default for all links in the NRP topology.  This can be overridden by
+link-specific configuration in the "nrp-topology" container
+(Section 3.2.4).<a href="#section-3.2.1-2" class="pilcrow">¶</a></p>
+<span id="name-nrp-resource-reservation-ya"></span><div id="fig-resv">
+<figure id="figure-3">
+            <div class="alignLeft art-text artwork" id="section-3.2.1-3.1">
+<pre>
++--rw resource-reservation
+  +--rw (max-bw-type)?
+     +--:(bw-value)
+     |  +--rw maximum-bandwidth?           uint64
+     +--:(bw-percentage)
+        +--rw maximum-bandwidth-percent?   rt-types:percentage
+</pre>
+</div>
+<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
+<a href="#name-nrp-resource-reservation-ya" class="selfRef">NRP Resource Reservation YANG Subtree Structure</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="nrp-selector-identifier-nrp-selector-id">
+<section id="section-3.2.2">
+          <h4 id="name-nrp-selector-identifier-nrp">
+<a href="#section-3.2.2" class="section-number selfRef">3.2.2. </a><a href="#name-nrp-selector-identifier-nrp" class="section-name selfRef">NRP Selector Identifier (NRP Selector ID)</a>
+          </h4>
+<p id="section-3.2.2-1">The NRP selector ID defines data plane encapsulation types and values
+used to identify NRP-specific network resources.  The configuration
+can be overridden by link-specific "selector-id" configuration in
+"nrp-topology" (Section 3.2.4).<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-2">Implementations MUST support at least one selector type in the NRP
+model of data plane partition or hybrid partition.  Multiple selector
+types MAY be configured to support heterogeneous network
+environments.  Selector ID values MUST be unique within the network
+scope where the NRP operates.<a href="#section-3.2.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-3">When the "selector" feature is supported, the selector-id can be
+configured using one or more of the following types:<a href="#section-3.2.2-3" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-3.2.2-4">
+            <dt id="section-3.2.2-4.1">IPv4-derived:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-4.2">
+              <p id="section-3.2.2-4.2.1">Uses destination IPv4 prefixes to identify NRP traffic.  Suitable
+for networks where NRPs are aligned with IP addressing.<a href="#section-3.2.2-4.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.2-4.3">IPv6:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-4.4">
+              <p id="section-3.2.2-4.4.1">Provides three sub-options:<a href="#section-3.2.2-4.4.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.2.2-4.4.2.1">
+                  <p id="section-3.2.2-4.4.2.1.1">Dedicated: Uses a value in the IPv6 Hop-by-Hop extension header as
+specified in <span>[<a href="#I-D.ietf-6man-enhanced-vpn-vtn-id" class="cite xref">I-D.ietf-6man-enhanced-vpn-vtn-id</a>]</span>.<a href="#section-3.2.2-4.4.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.2.2-4.4.2.2">
+                  <p id="section-3.2.2-4.4.2.2.1">SRv6-derived: Uses SRv6 SIDs where the SID structure encodes the
+NRP identifier, per <span>[<a href="#I-D.ietf-spring-sr-for-enhanced-vpn" class="cite xref">I-D.ietf-spring-sr-for-enhanced-vpn</a>]</span>.<a href="#section-3.2.2-4.4.2.2.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.2.2-4.4.2.3">
+                  <p id="section-3.2.2-4.4.2.3.1">IPv6-destination-derived: Uses destination IPv6 prefixes, similar
+to IPv4-derived.<a href="#section-3.2.2-4.4.2.3.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.2-4.5">MPLS:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-4.6">
+              <p id="section-3.2.2-4.6.1">Supports two encoding mechanisms:<a href="#section-3.2.2-4.6.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-3.2.2-4.6.2.1">
+                  <p id="section-3.2.2-4.6.2.1.1">In-Stack MPLS Network Action (MNA): Embeds the selector in the MPLS
+label stack using the format defined in
+<span>[<a href="#I-D.ietf-mpls-mna-nrp-selector" class="cite xref">I-D.ietf-mpls-mna-nrp-selector</a>]</span>.  Supports 13-bit (NRPS13) or
+20-bit (NRPS20/ENRPS20) encodings.<a href="#section-3.2.2-4.6.2.1.1" class="pilcrow">¶</a></p>
+</li>
+                <li class="normal" id="section-3.2.2-4.6.2.2">
+                  <p id="section-3.2.2-4.6.2.2.1">Post-Stack (PSD): Uses a dedicated post-stack label per
+<span>[<a href="#I-D.ietf-mpls-mna-psd-nrp-selector" class="cite xref">I-D.ietf-mpls-mna-psd-nrp-selector</a>]</span>.<a href="#section-3.2.2-4.6.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              </ul>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.2-4.7">ACL-based:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-4.8">
+              <p id="section-3.2.2-4.8.1">References standard ACLs to match NRP traffic.  Provides flexibility
+for complex classification rules but may have higher processing
+overhead.<a href="#section-3.2.2-4.8.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+<span id="name-nrp-selector-id-yang-subtre"></span><div id="fig-selector">
+<figure id="figure-4">
+            <div class="alignLeft art-text artwork" id="section-3.2.2-5.1">
+<pre>
++--rw selector-id
+|  +--rw ipv4-derived {ipv4-selector}?
+|  |  +--rw destination-prefix*   inet:ipv4-prefix
+|  +--rw ipv6
+|  |       {ipv6-hbh-selector or srv6-selector or
+   ipv6-destination-selector}?
+|  |  +--rw (selector-type)?
+|  |     +--:(dedicated) {ipv6-hbh-selector}?
+|  |     |  +--rw ipv6-hbh-eh?          uint32
+|  |     +--:(srv6-derived) {srv6-selector}?
+|  |     |  +--rw srv6-sid*             srv6-types:srv6-sid
+|  |     +--:(ipv6-destination-derived)
+|  |              {ipv6-destination-selector}?
+|  |        +--rw destination-prefix*   inet:ipv6-prefix
+|  +--rw mpls
+|  |       {mpls-mna-selector or mpls-post-stack-selector}?
+|  |  +--rw (mpls-encapsulation)?
+|  |     +--:(mna-in-stack) {mpls-mna-selector}?
+|  |     |  +--rw in-stack-identifier?     uint32
+|  |     |  +--rw identifier-format?       enumeration
+|  |     +--:(post-stack) {mpls-post-stack-selector}?
+|  |        +--rw post-stack-identifier?   uint32
+|  +--rw acl-ref*        acl-ref {acl-selector}?
+</pre>
+</div>
+<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<a href="#name-nrp-selector-id-yang-subtre" class="selfRef">NRP Selector ID YANG Subtree Structure</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="per-hop-behavior-phb">
+<section id="section-3.2.3">
+          <h4 id="name-per-hop-behavior-phb">
+<a href="#section-3.2.3" class="section-number selfRef">3.2.3. </a><a href="#name-per-hop-behavior-phb" class="section-name selfRef">Per-Hop Behavior (PHB)</a>
+          </h4>
+<p id="section-3.2.3-1">Per-Hop Behavior (PHB) defines the forwarding treatment for packets
+belonging to an NRP, including bandwidth control, congestion control,
+and scheduling priority (e.g., Section 3.4 of <span>[<a href="#RFC3644" class="cite xref">RFC3644</a>]</span>).  The PHB
+profile and NRP selector are paired mechanisms: the selector
+classifies packets, and the referenced PHB profile applies the
+corresponding forwarding behavior.  Profile contents are
+implementation-specific and may include standard IETF PHBs (e.g.,
+"Assured Forwarding (AF)", "Expedited Forwarding (EF)") or customized
+local policies (e.g., "High", "Low", "Standard").<a href="#section-3.2.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.3-2">The phb-profile configured at the NRP policy level serves as the
+default for the entire NRP topology.  This may be overridden by link-
+specific PHB configuration in the topology container
+(Section 3.2.4).<a href="#section-3.2.3-2" class="pilcrow">¶</a></p>
+<span id="name-phb-yang-subtree-structure"></span><div id="fig-phb">
+<figure id="figure-5">
+            <div class="alignLeft art-text artwork" id="section-3.2.3-3.1">
+<pre>
++--rw phb-profile?            leafref
+</pre>
+</div>
+<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
+<a href="#name-phb-yang-subtree-structure" class="selfRef">PHB YANG Subtree Structure</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="nrp-topology">
+<section id="section-3.2.4">
+          <h4 id="name-nrp-topology">
+<a href="#section-3.2.4" class="section-number selfRef">3.2.4. </a><a href="#name-nrp-topology" class="section-name selfRef">NRP Topology</a>
+          </h4>
+<p id="section-3.2.4-1">"nrp-topology" defines a customized NRP topology used for an NRP.<a href="#section-3.2.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.4-2">When an NRP supports IGP routing, the topology of the NRP must be
+congruent with an IGP instance.  The topology used for IGP route
+computation and forwarding can be derived using Multi-Topology
+Routing (MTR) <span>[<a href="#RFC4915" class="cite xref">RFC4915</a>]</span>, <span>[<a href="#RFC5120" class="cite xref">RFC5120</a>]</span>, and
+<span>[<a href="#I-D.ietf-lsr-isis-sr-vtn-mt" class="cite xref">I-D.ietf-lsr-isis-sr-vtn-mt</a>]</span> or Flex-algo <span>[<a href="#RFC9350" class="cite xref">RFC9350</a>]</span>.<a href="#section-3.2.4-2" class="pilcrow">¶</a></p>
+<p id="section-3.2.4-3"><a href="#fig-igp" class="auto internal xref">Figure 6</a> shows an example of NRP-1 enabling "igp-congruent", which
+indicates that this NRP instance uses the same IGP topology with the
+specified "multi-topology-id" or "algo-id".  NRP-1 has different link
+resource attributes from those of the IGP, but shares the same nodes
+and termination points (TPs) of the IGP topology.<a href="#section-3.2.4-3" class="pilcrow">¶</a></p>
+<span id="name-igp-congruency-example"></span><div id="fig-igp">
+<figure id="figure-6">
+            <div id="section-3.2.4-4.1">
+              <div class="alignLeft art-svg artwork" id="section-3.2.4-4.1.1">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="368" width="424" viewBox="0 0 424 368" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+                  <path d="M 192,192 L 192,224" fill="none" stroke="black"></path>
+                  <path d="M 240,144 L 240,160" fill="none" stroke="black"></path>
+                  <path d="M 240,192 L 240,224" fill="none" stroke="black"></path>
+                  <path d="M 248,144 L 248,168" fill="none" stroke="black"></path>
+                  <path d="M 288,192 L 288,224" fill="none" stroke="black"></path>
+                  <path d="M 200,176 L 232,176" fill="none" stroke="black"></path>
+                  <path d="M 248,176 L 280,176" fill="none" stroke="black"></path>
+                  <path d="M 200,240 L 232,240" fill="none" stroke="black"></path>
+                  <path d="M 248,240 L 280,240" fill="none" stroke="black"></path>
+                  <path d="M 8,320 L 24,320" fill="none" stroke="black"></path>
+                  <polygon class="arrowhead" points="256,168 244,162.4 244,173.6" fill="black" transform="rotate(90,248,168)"></polygon>
+                  <polygon class="arrowhead" points="248,160 236,154.4 236,165.6" fill="black" transform="rotate(90,240,160)"></polygon>
+                  <g class="text">
+                    <text x="176" y="36">#</text>
+                    <text x="192" y="36">O</text>
+                    <text x="220" y="36">####</text>
+                    <text x="248" y="36">O</text>
+                    <text x="276" y="36">####</text>
+                    <text x="304" y="36">O</text>
+                    <text x="160" y="52">#</text>
+                    <text x="184" y="52">#</text>
+                    <text x="240" y="52">#</text>
+                    <text x="296" y="52">#</text>
+                    <text x="152" y="68">O</text>
+                    <text x="184" y="68">#</text>
+                    <text x="240" y="68">#</text>
+                    <text x="296" y="68">#</text>
+                    <text x="160" y="84">#</text>
+                    <text x="184" y="84">#</text>
+                    <text x="240" y="84">#</text>
+                    <text x="296" y="84">#</text>
+                    <text x="168" y="100">#</text>
+                    <text x="184" y="100">O</text>
+                    <text x="212" y="100">####</text>
+                    <text x="240" y="100">O</text>
+                    <text x="268" y="100">####</text>
+                    <text x="296" y="100">O</text>
+                    <text x="248" y="116">NRP-1</text>
+                    <text x="192" y="180">O</text>
+                    <text x="240" y="180">O</text>
+                    <text x="288" y="180">O</text>
+                    <text x="176" y="196">/</text>
+                    <text x="168" y="212">O</text>
+                    <text x="176" y="228">\</text>
+                    <text x="192" y="244">O</text>
+                    <text x="240" y="244">O</text>
+                    <text x="288" y="244">O</text>
+                    <text x="168" y="260">IGP</text>
+                    <text x="220" y="260">Topology</text>
+                    <text x="272" y="260">(MT</text>
+                    <text x="300" y="260">or</text>
+                    <text x="356" y="260">Flex-algo)</text>
+                    <text x="28" y="276">Legend</text>
+                    <text x="8" y="308">O</text>
+                    <text x="80" y="308">Virtual</text>
+                    <text x="132" y="308">node</text>
+                    <text x="64" y="324">IGP</text>
+                    <text x="104" y="324">links</text>
+                    <text x="16" y="340">###</text>
+                    <text x="80" y="340">Virtual</text>
+                    <text x="136" y="340">links</text>
+                    <text x="180" y="340">with</text>
+                    <text x="208" y="340">a</text>
+                    <text x="232" y="340">set</text>
+                    <text x="260" y="340">of</text>
+                    <text x="308" y="340">reserved</text>
+                    <text x="384" y="340">resources</text>
+                  </g>
+                </svg><a href="#section-3.2.4-4.1.1" class="pilcrow">¶</a>
+</div>
+</div>
+<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
+<a href="#name-igp-congruency-example" class="selfRef">IGP Congruency Example</a>
+            </figcaption></figure>
+</div>
+<p id="section-3.2.4-5">The "selection" container consists of a list of select subset of
+links of an underlay topology or a pre-built topology.<a href="#section-3.2.4-5" class="pilcrow">¶</a></p>
+<p id="section-3.2.4-6">The "filter" container consists of a list of filters where each entry
+references a topology filter <span>[<a href="#I-D.ietf-teas-yang-topology-filter" class="cite xref">I-D.ietf-teas-yang-topology-filter</a>]</span>.
+The topological elements that satisfy the membership criteria may
+override the default "resource-reservation" and "selector-id"
+specific nodes.<a href="#section-3.2.4-6" class="pilcrow">¶</a></p>
+<span id="name-nrp-topology-yang-subtree-s"></span><div id="fig-topo">
+<figure id="figure-7">
+            <div class="alignLeft art-text artwork" id="section-3.2.4-7.1">
+<pre>
++--rw topology
+    +--rw igp-congruent!
+    |  +--rw multi-topology-id?   uint32
+    |  +--rw algo-id?             uint32
+    |  +--rw sharing?             boolean
+    +--rw (topology-type)?
+       +--:(selection)
+       |  +--rw select
+       |     +--rw topology-group* [group-id]
+       |        +--rw group-id                string
+       |        +--rw network-ref?
+       |        |       -&gt; /nw:networks/network/network-id
+       |        +--rw link* [link-ref]
+       |        |     ...
+       |        +--rw resource-reservation
+       |        |     ...
+       |        +--rw link-partition-type?    identityref
+       |        +--rw phb-profile?            leafref
+       +--:(filter)
+          +--rw filters
+             +--rw filter* [filter-ref]
+                +--rw filter-ref
+                |       topo-filter-ref
+                +--rw resource-reservation
+                |     ...
+                +--rw selector-id
+                |     ...
+                +--rw phb-profile?            leafref
+</pre>
+</div>
+<figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
+<a href="#name-nrp-topology-yang-subtree-s" class="selfRef">NRP Topology YANG Subtree Structure</a>
+            </figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="nrps-monitoring">
+<section id="section-3.3">
+        <h3 id="name-nrps-monitoring">
+<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-nrps-monitoring" class="section-name selfRef">NRPs Monitoring</a>
+        </h3>
+<p id="section-3.3-1">The NRP model can be used to monitor the operational status and
+resource usage of NRPs.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<span id="name-nrps-monitoring-yang-subtre"></span><div id="fig-monitor">
+<figure id="figure-8">
+          <div class="alignLeft art-text artwork" id="section-3.3-2.1">
+<pre>
+augment /nw:networks/nw:network/nw:network-types:
+  +--rw nrp!
+augment /nw:networks/nw:network/nw:node:
+  +--ro (nrp-attachment-type)?
+     +--:(single-nrp)
+     |  +--ro nrp-node-attributes
+     |     +--ro selector-id
+     |        +--ro srv6?                srv6-types:srv6-sid
+     |        +--ro mpls-nrp-selector?   uint32
+     +--:(multi-nrp)
+        +--ro node-nrp-list
+           +--ro nrp* [nrp-id]
+              +--ro nrp-id                 uint32
+              +--ro nrp-node-attributes
+                    ...
+augment /nw:networks/nw:network/nt:link:
+  +--ro (nrp-attachment-type)?
+     +--:(single-nrp)
+     |  +--ro nrp-link-attributes
+     |     +--ro link-partition-type?   identityref
+     |     +--ro bandwidth-value?       uint64
+     |     +--ro selector-id
+     |     |  +--ro srv6?                srv6-types:srv6-sid
+     |     |  +--ro mpls-nrp-selector?   uint32
+     |     +--ro statistics
+     |        +--ro status
+     |        |     ...
+     |        +--ro one-way-available-bandwidth?   uint64
+     |        +--ro one-way-utilized-bandwidth?    uint64
+     |        +--ro one-way-min-delay?             uint32
+     |        +--ro one-way-max-delay?             uint32
+     |        +--ro one-way-delay-variation?       uint32
+     |        +--ro one-way-packet-loss?           decimal64
+     +--:(multi-nrp)
+        +--ro link-nrp-list
+           +--ro nrp* [nrp-id]
+              +--ro nrp-id                 uint32
+              +--ro nrp-link-attributes
+                    ...
+</pre>
+</div>
+<figcaption><a href="#figure-8" class="selfRef">Figure 8</a>:
+<a href="#name-nrps-monitoring-yang-subtre" class="selfRef">NRPs Monitoring YANG Subtree Structure</a>
+          </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="nrps-device-model-description">
+<section id="section-3.4">
+        <h3 id="name-nrps-device-model-descripti">
+<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-nrps-device-model-descripti" class="section-name selfRef">NRPs Device Model Description</a>
+        </h3>
+<p id="section-3.4-1">The device-specific NRPs model is defined in module "ietf-nrp-device"
+as shown in Section 5.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.4-2">The NRP device YANG data model is only applicable to device
+configuration and includes attributes such as QoS policies, resource
+reservations, and NRP selector IDs.  Specifically, it adds interface-
+specific attributes for cases where the QoS policies, NRP resources,
+and NRP selector IDs of an interface differ from the global NRP
+attributes of the device.<a href="#section-3.4-2" class="pilcrow">¶</a></p>
+<p id="section-3.4-3"><a href="#fig-device" class="auto internal xref">Figure 9</a> shows the tree diagram of the "ietf-nrp-device" YANG
+ module.<a href="#section-3.4-3" class="pilcrow">¶</a></p>
+<span id="name-nrps-device-yang-subtree-hi"></span><div id="fig-device">
+<figure id="figure-9">
+          <div class="alignLeft art-text artwork" id="section-3.4-4.1">
+<pre>
+module: ietf-nrp-device
+  +--rw nrp-policies
+     +--rw qos-profiles
+     |  +--rw phb-profile-identifier* [id]
+     |     +--rw id    string
+     +--rw nrp-policy* [name]
+        +--rw name                    string
+        +--rw nrp-id?                 uint32
+        +--rw resource-reservation
+        |  +--rw (max-bw-type)?
+        |        ...
+        +--rw selector-id
+        |  +--rw ipv4-derived {ipv4-selector}?
+        |  |     ...
+        |  +--rw ipv6
+        |  |       {ipv6-hbh-selector or srv6-selector or
+   ipv6-destination-selector}?
+        |  |     ...
+        |  +--rw mpls
+        |  |       {mpls-mna-selector or mpls-post-stack-selector}?
+        |  |     ...
+        |  +--rw acl-ref*        acl-ref {acl-selector}?
+        +--rw phb-profile?            leafref
+        +--rw igp-congruent!
+        |  +--rw multi-topology-id?   uint32
+        |  +--rw algo-id?             uint32
+        |  +--rw sharing?             boolean
+        +--rw interfaces
+           +--rw interface* [interface]
+                 ...
+</pre>
+</div>
+<figcaption><a href="#figure-9" class="selfRef">Figure 9</a>:
+<a href="#name-nrps-device-yang-subtree-hi" class="selfRef">NRPs Device YANG Subtree High-Level Structure</a>
+          </figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="nrps-yang-module">
+<section id="section-4">
+      <h2 id="name-nrps-yang-module">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-nrps-yang-module" class="section-name selfRef">NRPs YANG Module</a>
+      </h2>
+<p id="section-4-1">The "ietf-nrp" module uses types defined in <span>[<a href="#RFC8345" class="cite xref">RFC8345</a>]</span>,
+<span>[<a href="#RFC8294" class="cite xref">RFC8294</a>]</span>, <span>[<a href="#RFC8776" class="cite xref">RFC8776</a>]</span>, <span>[<a href="#RFC9911" class="cite xref">RFC9911</a>]</span>, <span>[<a href="#RFC8519" class="cite xref">RFC8519</a>]</span>, <span>[<a href="#RFC9181" class="cite xref">RFC9181</a>]</span>,
+<span>[<a href="#I-D.ietf-spring-srv6-yang-base" class="cite xref">I-D.ietf-spring-srv6-yang-base</a>]</span>, and
+<span>[<a href="#I-D.ietf-teas-yang-topology-filter" class="cite xref">I-D.ietf-teas-yang-topology-filter</a>]</span>.<a href="#section-4-1" class="pilcrow">¶</a></p>
+<span id="name-nrp-yang-module"></span><div id="fig-ni-yang">
+<figure id="figure-10">
+        <div class="breakable lang-yang sourcecode" id="section-4-2.1">
+<pre>&lt;CODE BEGINS&gt; file "ietf-nrp@2026-12-04.yang"
+
+module ietf-nrp {
+  yang-version 1.1;
+  namespace "urn:ietf:params:xml:ns:yang:ietf-nrp";
+  prefix nrp;
+
+  import ietf-network {
+    prefix nw;
+    reference
+      "RFC 8345: A YANG Data Model for Network Topologies,
+                 Section 6.1";
+  }
+  import ietf-network-topology {
+    prefix nt;
+    reference
+      "RFC 8345: A YANG Data Model for Network Topologies,
+                 Section 6.2";
+  }
+  import ietf-routing-types {
+    prefix rt-types;
+    reference
+      "RFC 8294: Common YANG Data Types for the Routing Area";
+  }
+  import ietf-vpn-common {
+    prefix vpn-common;
+    reference
+      "RFC 9181: A Common YANG Data Model for Layer 2 and Layer 3
+                 VPNs";
+  }
+  import ietf-te-packet-types {
+    prefix te-packet-types;
+    reference
+      "RFC 8776: Traffic Engineering Common YANG Types";
+  }
+  import ietf-inet-types {
+    prefix inet;
+    reference
+      "RFC 9911: Common YANG Data Types";
+  }
+  import ietf-access-control-list {
+    prefix acl;
+    reference
+      "RFC 8519: YANG Data Model for Network Access Control Lists
+                 (ACLs)";
+  }
+  import ietf-srv6-types {
+    prefix srv6-types;
+    reference
+      "draft-ietf-spring-srv6-yang-base: YANG Data Model for SRv6
+       Base";
+  }
+  import ietf-topology-filter {
+    prefix topo-filt;
+    reference
+      "draft-ietf-teas-yang-topology-filter: YANG Data Model for
+       Topology Filter";
+  }
+
+  organization
+    "IETF Traffic Engineering Architecture and Signaling (TEAS)
+     Working Group";
+  contact
+    "WG Web:   &lt;https://datatracker.ietf.org/wg/teas/&gt;
+     WG List:  &lt;mailto:teas@ietf.org&gt;
+
+     Editor:   Bo Wu
+               &lt;mailto:lana.wubo@huawei.com&gt;
+
+     Editor:   Dhruv Dhody
+               &lt;mailto:dhruv.ietf@gmail.com&gt;
+
+     Editor:   Vishnu Pavan Beeram
+               &lt;mailto:vbeeram@juniper.net&gt;
+
+     Editor:   Tarek Saad
+               &lt;mailto:tsaad.net@gmail.com&gt;
+
+     Editor:   Shaofu Peng
+               &lt;mailto:peng.shaofu@zte.com.cn&gt;";
+  description
+    "This YANG module defines a data model for
+     Network Resource Partitions (NRPs) management.
+
+     Copyright (c) 2026 IETF Trust and the persons identified as
+     authors of the code.  All rights reserved.
+
+     Redistribution and use in source and binary forms, with or
+     without modification, is permitted pursuant to, and subject
+     to the license terms contained in, the Revised BSD License
+     set forth in Section 4.c of the IETF Trust's Legal Provisions
+     Relating to IETF Documents
+        (https://trustee.ietf.org/license-info).
+
+     This version of this YANG module is part of RFC XXXX
+     (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
+     for full legal notices.";
+
+  revision 2026-06-01 {
+    description
+      "Initial revision.";
+    reference
+      "RFC XXXX: YANG Data Models for Network Resource
+                 Partitions (NRPs)";
+  }
+
+  /* Features - NRP Selector Mechanisms */
+
+  feature ipv4-selector {
+    description
+      "Indicates support for IPv4-derived NRP selection
+       (destination prefix based).";
+  }
+
+  feature ipv6-hbh-selector {
+    description
+      "Indicates support for dedicated IPv6 Hop-by-Hop
+       extension header selector ID.";
+  }
+
+  feature srv6-selector {
+    description
+      "Indicates support for SRv6 SID-based NRP selection.";
+  }
+
+  feature ipv6-destination-selector {
+    description
+      "Indicates support for IPv6 destination prefix-based
+       NRP selection.";
+  }
+
+  feature mpls-mna-selector {
+    description
+      "Indicates support for in-stack MPLS MNA-based
+       NRP selection (NRPS13, NRPS20, ENRPS20).";
+  }
+
+  feature mpls-post-stack-selector {
+    description
+      "Indicates support for post-stack MPLS PSD-based
+       NRP selection.";
+  }
+
+  feature acl-selector {
+    description
+      "Indicates support for ACL-based NRP selection.";
+  }
+
+  /*
+   * I D E N T I T I E S
+   */
+
+  identity nrp-partition-mode {
+    description
+      "Base identity for NRP partition type.";
+  }
+
+  identity control-plane-partition {
+    base nrp-partition-mode;
+    description
+      "NRP control plane partition.";
+  }
+
+  identity data-plane-partition {
+    base nrp-partition-mode;
+    description
+      "NRP data plane partition.";
+  }
+
+  identity hybrid-plane-partition {
+    base nrp-partition-mode;
+    description
+      "Both control and data planes partitions of NRP.";
+  }
+
+  identity nrp-link-partition-type {
+    description
+      "Base identity for NRP interface partition type.";
+  }
+
+  identity virtual-interface {
+    base nrp-link-partition-type;
+    description
+      "Identity for NRP virtual interface or sub-interface partition,
+       e.g., FlexE.";
+  }
+
+  identity queue-partition {
+    base nrp-link-partition-type;
+    description
+      "Identity for NRP queue partition type.";
+  }
+
+  /*
+   * T Y P E D E F S
+   */
+
+  typedef acl-ref {
+    type leafref {
+      path "/acl:acls/acl:acl/acl:name";
+    }
+    description
+      "Used to reference an ACL.";
+  }
+
+  typedef topo-filter-ref {
+    type leafref {
+      path "/nw:networks/topo-filt:topology-filters/"
+         + "topo-filt:topology-filter/topo-filt:name";
+    }
+    description
+      "This type is used to reference a Topology Filter.";
+    reference
+      "draft-ietf-teas-yang-topology-filter: YANG Data Model
+       for Topology Filter";
+  }
+
+  /*
+   * Grouping - NRP Resource Reservation
+   */
+
+  grouping resource-reservation {
+    description
+      "Grouping for NRP resource reservation.";
+    container resource-reservation {
+      description
+        "Container for NRP resource reservation.";
+      choice max-bw-type {
+        description
+          "Choice of maximum bandwidth specification.";
+        case bw-value {
+          leaf maximum-bandwidth {
+            type uint64;
+            units "bits/second";
+            description
+              "The maximum bandwidth allocated to an NRP
+               - specified as absolute value.";
+          }
+        }
+        case bw-percentage {
+          leaf maximum-bandwidth-percent {
+            type rt-types:percentage;
+            description
+              "The maximum bandwidth allocated to an NRP
+               - specified as percentage of link
+               capacity.";
+          }
+        }
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRP Selector Identifier Configuration
+   */
+
+  grouping selector-id {
+    description
+      "Grouping for NRP selector identifier (NRP Selector ID)
+       configuration.";
+    container selector-id {
+      description
+        "Container for NRP selector ID.  It can contain one or more
+         selector mechanisms (IPv4 prefixes, IPv6 Hop-by-Hop options,
+         SRv6 SIDs, MPLS labels, or ACLs) depending on the features
+         supported by the implementation.";
+      container ipv4-derived {
+        if-feature "ipv4-selector";
+        description
+          "Container for IPv4 NRP selector ID.";
+        leaf-list destination-prefix {
+          type inet:ipv4-prefix;
+          description
+            "Any prefix from the specified set of IPv4
+             destination prefixes can be the selector ID.";
+        }
+      }
+      container ipv6 {
+        if-feature
+          "ipv6-hbh-selector or srv6-selector or
+           ipv6-destination-selector";
+        description
+          "Container for IPv6 NRP selector ID.";
+        choice selector-type {
+          description
+            "Choices for IPv6 selector ID type.";
+          case dedicated {
+            if-feature "ipv6-hbh-selector";
+            leaf ipv6-hbh-eh {
+              type uint32;
+              description
+                "The selector ID carried in Hop-by-Hop option of
+                 IPv6 extension header.";
+              reference
+                "draft-ietf-6man-enhanced-vpn-vtn-id: Carrying
+                 Network Resource (NRP) related Information in IPv6
+                 Extension Header";
+            }
+          }
+          case srv6-derived {
+            if-feature "srv6-selector";
+            leaf-list srv6-sid {
+              type srv6-types:srv6-sid;
+              description
+                "Any SID from the specified set of SRv6 SID can
+                 be the NRP selector ID.";
+              reference
+                "draft-ietf-spring-sr-for-enhanced-vpn: Segment
+                 Routing based Network Resource Partition (NRP) for
+                 Enhanced VPN";
+            }
+          }
+          case ipv6-destination-derived {
+            if-feature "ipv6-destination-selector";
+            leaf-list destination-prefix {
+              type inet:ipv6-prefix;
+              description
+                "Any prefix from the specified set of IPv6
+                 destination prefixes can be the NRP selector ID.";
+            }
+          }
+        }
+      }
+      container mpls {
+        if-feature "mpls-mna-selector or mpls-post-stack-selector";
+        description
+          "Container for MPLS NRP selector ID.  Supports both
+           In-Stack (MNA) and Post-Stack (PSD) encoding mechanisms.";
+        choice mpls-encapsulation {
+          description
+            "Selects the MPLS NRP Selector encoding mechanism.";
+          case mna-in-stack {
+            if-feature "mpls-mna-selector";
+            description
+              "In-Stack NRP Selector action.
+               Refers to draft-ietf-mpls-mna-nrp-selector.";
+            leaf in-stack-identifier {
+              type uint32;
+              must
+                "(../identifier-format='nrps13' and . &lt;= 8191) or
+                 (../identifier-format='nrps20' and . &lt;= 1048575) or
+                 (../identifier-format='enrps20' and . &lt;= 1048575)" {
+                error-message
+                  "NRP Selector value exceeds format range";
+              }
+              description
+                "The NRP Selector value.  The valid range depends on
+                 the encoding format (13-bit or 20-bit) selected.";
+            }
+            leaf identifier-format {
+              type enumeration {
+                enum nrps13 {
+                  description
+                    "13-bit NRP Selector (NRPS13).
+                     Value range: 0-8191.";
+                }
+                enum nrps20 {
+                  description
+                    "20-bit NRP Selector (NRPS20).
+                     Value range: 0-1048575.";
+                }
+                enum enrps20 {
+                  description
+                    "20-bit Extended NRP Selector (ENRPS20)
+                     compatible with Entropy Label.
+                     Value range: 0-1048575.";
+                }
+              }
+              description
+                "Specifies the encoding format for the In-Stack
+                 NRP Selector.";
+            }
+          }
+          case post-stack {
+            if-feature "mpls-post-stack-selector";
+            description
+              "Post-Stack NRP Selector (PS-NRP).
+               Refers to draft-ietf-mpls-mna-psd-nrp-selector.";
+            leaf post-stack-identifier {
+              type uint32 {
+                range "0..4294967295"; // 2^32 - 1
+              }
+              description
+                "The 32-bit Post-Stack NRP Selector.";
+            }
+          }
+        }
+      }
+      leaf-list acl-ref {
+        if-feature "acl-selector";
+        type acl-ref;
+        description
+          "NRP selection is done based on the specified list of
+           ACLs.";
+        reference
+          "RFC 8519: YANG Data Model for Network Access Control
+                     Lists (ACLs)";
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRP QoS Per-Hop Behavior (PHB) profiles
+   */
+
+  grouping qos-profiles {
+    description
+      "Grouping for NRP QoS profiles.";
+    container qos-profiles {
+      description
+        "Container for profiles.";
+      list phb-profile-identifier {
+        key "id";
+        description
+          "List of PHB profiles.";
+        leaf id {
+          type string {
+            length "1..max";
+          }
+          description
+            "Uniquely identifies the PHB.
+             The profile only has significance within the service
+             provider's administrative domain";
+        }
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRP QoS Per-Hop Behavior (PHB) profile
+   */
+
+  grouping phb-profile-ref {
+    description
+      "Grouping for NRP QoS Per-Hop Behavior (PHB) profile.";
+    leaf phb-profile {
+      type leafref {
+        path "/nw:networks/nrp:nrp-policies/"
+           + "nrp:qos-profiles/nrp:phb-profile-identifier/nrp:id";
+      }
+      description
+        "PHB profile identifier, specifying the forwarding treatment
+         of packets belonging to a specific NRP selector ID, such as
+         bandwidth control, congestion control
+         (e.g., Section 3.4 of RFC 3644).
+         The PHB may be standard PHB, such as Assured Forwarding
+         (AF), Expedited Forwarding (EF), or a customized local
+         policy, such as 'High', 'Low', 'Standard'.";
+    }
+  }
+
+  /*
+   * Grouping - NRP IGP congruent
+   */
+
+  grouping igp-congruent {
+    description
+      "Grouping for NRP IGP congruent attributes.";
+    container igp-congruent {
+      presence "Indicates NRP IGP congruency.";
+      description
+        "The presence of the container node describes NRP IGP
+         congruent, which indicates that the NRP instance uses the
+         same IGP topology with the specified 'multi-topology-id'
+         and/or 'algo-id'.  That is, the nodes and termination point
+         of the NRP topology and the IGP topology are the same,
+         while the link attributes of the NRP are different from
+         those of the IGP.
+         If not explicitly configured, both
+         (multi-topology-id, algo-id) pair default to 0 (standard
+         topology with standard SPF algorithm), corresponding to
+         the base IGP instance.";
+      leaf multi-topology-id {
+        type uint32;
+        default "0";
+        description
+          "Indicates the MT-id of the NRP IGP instance.
+           MT-id 0 is reserved for the standard topology";
+        reference
+          "RFC 5120: M-ISIS: Multi Topology (MT) Routing in
+           Intermediate System to Intermediate Systems (IS-ISs)
+           RFC 4915: Multi-Topology (MT) Routing in OSPF";
+      }
+      leaf algo-id {
+        type uint32;
+        default "0";
+        description
+          "Indicates the algo-id of the NRP IGP instance.
+           algo-id 0 is reserved for the standard SPF algorithm";
+        reference
+          "RFC 9350: IGP Flexible Algorithm";
+      }
+      leaf sharing {
+        type boolean;
+        description
+          "'true' if the NRP IGP instance can be shared with
+           other NRPs;
+           'false' if the NRP IGP instance is dedicated
+           to this NRP.";
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRP Topology Filter
+   */
+
+  grouping topology-filter {
+    description
+      "Grouping for NRP filter topology.";
+    container filters {
+      description
+        "Container for filters.";
+      list filter {
+        key "filter-ref";
+        description
+          "List of filters.";
+        leaf filter-ref {
+          type topo-filter-ref;
+          description
+            "Reference to a specific topology filter from the
+             list of global topology filters.";
+        }
+        uses resource-reservation;
+        uses selector-id;
+        uses phb-profile-ref;
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRP Select Topology
+   */
+
+  grouping select-topology {
+    description
+      "NRP topology specified by selection.";
+    container select {
+      description
+        "The container of NRP select topology.";
+      list topology-group {
+        key "group-id";
+        description
+          "List of groups for NRP topology elements (node or links)
+           that share common attributes.";
+        leaf group-id {
+          type string {
+            length "1..max";
+          }
+          description
+            "The NRP topology group identifier.";
+        }
+        /* The base topology reference.  All links in
+           the list below must belong to this specific
+           network. */
+        uses nw:network-ref;
+        list link {
+          key "link-ref";
+          description
+            "A list of links with common attributes that are
+             part of the referenced network";
+          leaf link-ref {
+            type leafref {
+              path "/nw:networks/nw:network"
+                 + "[nw:network-id=current()/../../nrp:network-ref]"
+                 + "/nt:link/nt:link-id";
+            }
+            description
+              "A reference to a link in the base topology specified
+               by the 'network-ref' sibling node.";
+          }
+        }
+        uses resource-reservation;
+        leaf link-partition-type {
+          type identityref {
+            base nrp-link-partition-type;
+          }
+          description
+            "Indicates the resource reservation type of an NRP
+             link.";
+        }
+        uses phb-profile-ref;
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRP Policy
+   */
+
+  grouping nrp-pol {
+    description
+      "Grouping for NRP policies.";
+    container nrp-policies {
+      description
+        "Container for nrp policies.";
+      uses qos-profiles;
+      list nrp-policy {
+        key "name";
+        unique "nrp-id";
+        description
+          "List of NRP policies.";
+        leaf name {
+          type string {
+            length "1..max";
+          }
+          description
+            "A string that uniquely identifies the NRP policy.";
+        }
+        leaf nrp-id {
+          type uint32;
+          mandatory true;
+          description
+            "A 32-bit ID that uniquely identifies the NRP
+             created by the enforcement of this NRP policy.";
+        }
+        leaf mode {
+          type identityref {
+            base nrp-partition-mode;
+          }
+          mandatory true;
+          description
+            "Indicates the resource partition mode of the NRP, such
+             as control plane partition, data plane partition,
+             or hybrid partition.";
+        }
+        uses resource-reservation;
+        uses selector-id;
+        uses phb-profile-ref;
+        container topology {
+          description
+            "Container for NRP topology.";
+          uses igp-congruent;
+          choice topology-type {
+            description
+              "Choice of NRP topology type.";
+            case selection {
+              uses select-topology;
+            }
+            case filter {
+              uses topology-filter;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRP Selector ID State
+   */
+
+  grouping selector-id-state {
+    description
+      "The grouping of NRP selector ID state.";
+    container selector-id {
+      config false;
+      description
+        "The container of NRP selector ID.";
+      leaf srv6 {
+        type srv6-types:srv6-sid;
+        description
+          "SRv6 SID value.";
+      }
+      leaf mpls-nrp-selector {
+        type uint32;
+        description
+          "MPLS NRP selector value.";
+      }
+    }
+  }
+
+  // nrp-link-statistics
+
+  grouping statistics-per-link {
+    description
+      "Statistics attributes per NRP link.";
+    container statistics {
+      config false;
+      description
+        "Statistics for NRP link.";
+      uses vpn-common:service-status;
+      uses nrp-bandwidth-metrics;
+      uses te-packet-types:one-way-performance-metrics-packet;
+    }
+  }
+
+  /*
+   * Grouping - NRP node attributes
+   */
+
+  grouping node-nrp-attributes {
+    description
+      "NRP node scope attributes.";
+    container nrp-node-attributes {
+      config false;
+      description
+        "Containing NRP attributes.";
+      uses selector-id-state;
+    }
+  }
+
+  /*
+   * Grouping - NRP Link Attributes
+   */
+
+  grouping link-nrp-attributes {
+    description
+      "NRP link scope attributes.";
+    container nrp-link-attributes {
+      config false;
+      description
+        "Contains NRP link attributes.";
+      leaf link-partition-type {
+        type identityref {
+          base nrp-link-partition-type;
+        }
+        description
+          "Indicates the resource partition type of an NRP link.";
+      }
+      leaf bandwidth-value {
+        type uint64;
+        units "bits/second";
+        description
+          "Bandwidth allocation for the NRP as absolute value.";
+      }
+      uses selector-id-state;
+      uses statistics-per-link;
+    }
+  }
+
+  /*
+   * Grouping - NRP Bandwidth Metrics
+   */
+
+  grouping nrp-bandwidth-metrics {
+    description
+      "Grouping for NRP bandwidth metrics.";
+    leaf one-way-available-bandwidth {
+      type uint64;
+      units "bits/second";
+      description
+        "Available bandwidth that is defined to be NRP link
+         bandwidth minus bandwidth utilization.";
+    }
+    leaf one-way-utilized-bandwidth {
+      type uint64;
+      units "bits/second";
+      description
+        "Bandwidth utilization that represents the actual
+         utilization of the link (i.e., as measured in the router).";
+    }
+  }
+
+  /*
+   * Grouping - NRPs Node Attributes
+   */
+
+  grouping node-nrp-list-attributes {
+    description
+      "Grouping for NRPs nodes attributes.";
+    container node-nrp-list {
+      config false;
+      description
+        "Containing NRPs attributes.";
+      list nrp {
+        key "nrp-id";
+        description
+          "List of NRPs.";
+        leaf nrp-id {
+          type uint32;
+          description
+            "NRP identifier";
+        }
+        uses node-nrp-attributes;
+      }
+    }
+  }
+
+  /*
+   * Grouping - NRPs Link Attributes
+   */
+
+  grouping link-nrp-list-attributes {
+    description
+      "Grouping for NRPs link attributes.";
+    container link-nrp-list {
+      config false;
+      description
+        "Contains NRPs link attributes.";
+      list nrp {
+        key "nrp-id";
+        description
+          "List of NRPs.";
+        leaf nrp-id {
+          type uint32;
+          description
+            "NRP identifier";
+        }
+        uses link-nrp-attributes;
+      }
+    }
+  }
+
+  // nrp-network-type
+
+  grouping nrp-network-type {
+    description
+      "Identifies the network type to be NRP.";
+    container nrp {
+      presence "Indicates NRP network topology.";
+      description
+        "The presence of the container node indicates NRP network.";
+    }
+  }
+
+  /*
+   * Augment - Network Resource Partition Policies.
+   */
+
+  augment "/nw:networks" {
+    description
+      "Augments networks with NRP policies.";
+    uses nrp-pol;
+  }
+
+  /*
+   * Augment - NRP type.
+   */
+
+  augment "/nw:networks/nw:network/nw:network-types" {
+    description
+      "Indicates the network type of NRP";
+    uses nrp-network-type;
+  }
+
+  /*
+   * Augment - NRP node operational status.
+   */
+
+  augment "/nw:networks/nw:network/nw:node" {
+    description
+      "Augments node with NRP state attributes.";
+    choice nrp-attachment-type {
+      config false;
+      description
+        "Determines how NRP information is attached to node:
+         single-nrp for NRP-specific topology, multi-nrp for
+         native topology with multiple NRPs.";
+      case single-nrp {
+        when '../nw:network-types/nrp:nrp' {
+          description
+            "Condition: only applies to NRP network topologies.";
+        }
+        uses node-nrp-attributes;
+      }
+      case multi-nrp {
+        description
+          "Native topology with NRPs node operational status.";
+        uses node-nrp-list-attributes;
+      }
+    }
+  }
+
+  /*
+   * Augment - NRP link operational status.
+   */
+
+  augment "/nw:networks/nw:network/nt:link" {
+    description
+      "Augments link with NRP state attributes.";
+    choice nrp-attachment-type {
+      config false;
+      description
+        "Determines how NRP information is attached to link:
+         single-nrp for NRP-specific topology, multi-nrp for
+         native topology with multiple NRPs.";
+      case single-nrp {
+        when '../nw:network-types/nrp:nrp' {
+          description
+            "Condition: only applies to NRP network topology.";
+        }
+        uses link-nrp-attributes;
+      }
+      case multi-nrp {
+        /* Native topology with NRPs link operational status. */
+        description
+          "Native topology with NRPs link operational status.";
+        uses link-nrp-list-attributes;
+      }
+    }
+  }
+}
+
+&lt;CODE ENDS&gt;</pre>
+</div>
+<figcaption><a href="#figure-10" class="selfRef">Figure 10</a>:
+<a href="#name-nrp-yang-module" class="selfRef">NRP YANG Module</a>
+        </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="nrps-device-yang-module">
+<section id="section-5">
+      <h2 id="name-nrps-device-yang-module">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-nrps-device-yang-module" class="section-name selfRef">NRPs Device YANG Module</a>
+      </h2>
+<p id="section-5-1">The NRP YANG module for devices ("ietf-nrp-device") reuses the qos
+policy, "resource-reservation", "selector-id" grouping defined in
+Section 4, and adds interface-specific NRP attributes.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-2">The device NRPs YANG module also imports the following module(s):
+ietf-interfaces defined in <span>[<a href="#RFC8343" class="cite xref">RFC8343</a>]</span>.<a href="#section-5-2" class="pilcrow">¶</a></p>
+<span id="name-nrp-device-yang-module"></span><div id="fig-ni-device-yang">
+<figure id="figure-11">
+        <div class="breakable lang-yang sourcecode" id="section-5-3.1">
+<pre>&lt;CODE BEGINS&gt; file "ietf-nrp-device@2026-12-04.yang"
+
+module ietf-nrp-device {
+  yang-version 1.1;
+  namespace "urn:ietf:params:xml:ns:yang:ietf-nrp-device";
+  prefix nrp-dev;
+
+  /* Import IETF interface module */
+
+  import ietf-interfaces {
+    prefix if;
+    reference
+      "RFC 8343: A YANG Data Model for Interface Management";
+  }
+
+  /* Import NRPs module */
+
+  import ietf-nrp {
+    prefix nrp;
+    reference
+      "RFC XXXX: YANG Data Models for Network Resource
+                 Partitions (NRPs)";
+  }
+
+  organization
+    "IETF Traffic Engineering Architecture and Signaling (TEAS)
+     Working Group";
+  contact
+    "WG Web:   &lt;https://datatracker.ietf.org/wg/teas/&gt;
+     WG List:  &lt;mailto:teas@ietf.org&gt;
+
+     Editor:   Bo Wu
+               &lt;mailto:lana.wubo@huawei.com&gt;
+
+     Editor:   Dhruv Dhody
+               &lt;mailto:dhruv.ietf@gmail.com&gt;
+
+     Editor:   Vishnu Pavan Beeram
+               &lt;mailto:vbeeram@juniper.net&gt;
+
+     Editor:   Tarek Saad
+               &lt;mailto:tsaad.net@gmail.com&gt;
+
+     Editor:   Shaofu Peng
+               &lt;mailto:peng.shaofu@zte.com.cn&gt;";
+  description
+    "This YANG module defines a data model for Network Resource
+     Partitions (NRPs) device configurations and states.  The model
+     fully conforms to the Network Management Datastore
+     Architecture (NMDA).
+
+     Copyright (c) 2026 IETF Trust and the persons identified as
+     authors of the code.  All rights reserved.
+
+     Redistribution and use in source and binary forms, with or
+     without modification, is permitted pursuant to, and subject to
+     the license terms contained in, the Revised BSD License set
+     forth in Section 4.c of the IETF Trust's Legal Provisions
+     Relating to IETF Documents
+     (https://trustee.ietf.org/license-info).
+
+     This version of this YANG module is part of RFC XXXX
+     (https://www.rfc-editor.org/info/rfcXXXX); see the RFC itself
+     for full legal notices.";
+
+  // RFC Ed.: replace XXXX with actual RFC number and
+  // remove this note.
+  // RFC Ed.: update the date below with the date of RFC
+  // publication and remove this note.
+
+  revision 2026-12-04 {
+    description
+      "Initial revision.";
+    reference
+      "RFC XXXX: YANG Data Models for Network Resource
+                 Partitions (NRPs)";
+  }
+
+  /*
+   * Grouping - NRP QoS Per-Hop Behavior (PHB) profile
+   */
+
+  grouping phb-profile-ref {
+    description
+      "Grouping for NRP QoS Per-Hop Behavior (PHB) profile.";
+    leaf phb-profile {
+      type leafref {
+        path "/nrp-dev:nrp-policies/nrp-dev:qos-profiles"
+           + "/nrp-dev:phb-profile-identifier/nrp-dev:id";
+      }
+      description
+        "PHB profile identifier, specifying the forwarding treatment
+         of packets belonging to a specific NRP selector identifier,
+         such as bandwidth control, congestion control
+         (e.g., Section 3.4 of RFC 3644).
+         The PHB may be standard PHB, such as Assured
+         Forwarding (AF), Expedited Forwarding (EF), or
+         a customized local policy, such as 'High', 'Low',
+         'Standard'.";
+    }
+  }
+
+  /* NRP device configuration */
+
+  container nrp-policies {
+    description
+      "Container for nrp policies.";
+    uses nrp:qos-profiles;
+    list nrp-policy {
+      key "name";
+      unique "nrp-id";
+      description
+        "List of NRP policies.";
+      leaf name {
+        type string;
+        description
+          "A string that uniquely identifies the NRP policy.";
+      }
+      leaf nrp-id {
+        type uint32;
+        mandatory true;
+        description
+          "A 32-bit ID that uniquely identifies the NRP
+           created by the enforcement of this NRP policy.";
+      }
+      uses nrp:resource-reservation;
+      uses nrp:selector-id;
+      uses phb-profile-ref;
+      uses nrp:igp-congruent;
+      /* NRP Interface Configuration Data */
+      container interfaces {
+        description
+          "NRP interfaces global configuration.";
+        list interface {
+          key "interface";
+          description
+            "The list of interfaces enabled for NRP.";
+          leaf interface {
+            type if:interface-ref;
+            description
+              "NRP interface name.";
+          }
+          uses nrp:resource-reservation;
+          uses nrp:selector-id;
+          uses phb-profile-ref;
+        }
+      }
+    }
+  }
+}
+
+&lt;CODE ENDS&gt;</pre>
+</div>
+<figcaption><a href="#figure-11" class="selfRef">Figure 11</a>:
+<a href="#name-nrp-device-yang-module" class="selfRef">NRP Device YANG Module</a>
+        </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="scalability-considerations">
+<section id="section-6">
+      <h2 id="name-scalability-considerations">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-scalability-considerations" class="section-name selfRef">Scalability Considerations</a>
+      </h2>
+<p id="section-6-1"><span>[<a href="#I-D.ietf-teas-nrp-scalability" class="cite xref">I-D.ietf-teas-nrp-scalability</a>]</span> analyzes the scalability
+considerations of the control plane and data plane in the NRPs
+deployment.  This section complements some scalability considerations
+with the model and the possible implications on deployment or
+implementation.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">As discussed in Section 2 of <span>[<a href="#I-D.ietf-teas-nrp-scalability" class="cite xref">I-D.ietf-teas-nrp-scalability</a>]</span>, the
+number of Network Resource Partitions (NRPs) required depends on the
+deployment scenario: multi-service networks typically need around ten
+NRPs, whereas industrial-vertical and cloud-network expansions can
+require hundreds to thousands of NRPs to support correspondingly
+large numbers of Network Slices.  Compared to a single NRP, all these
+numbers of NRPs pose challenges for management and operations,
+including NRP planning, provisioning, monitoring, and Network Slice
+Service provisioning and assurance based on NRPs.  Section 3 of
+<span>[<a href="#I-D.ietf-teas-ns-ip-mpls" class="cite xref">I-D.ietf-teas-ns-ip-mpls</a>]</span> describes the detailed realization process
+of multiple NRPs.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-6-3">For better scalability, the NRP YANG model design considers the
+following aspects:<a href="#section-6-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6-4.1">
+          <p id="section-6-4.1.1">Planning: A reusable "qos-profile" groups Service-Level Objectives
+(SLOs) once and applies them to any NRP, guaranteeing consistent
+QoS policy across the domain while eliminating per-NRP
+duplication.  "filter/selection" enables multiple NRPs to share a
+common topology, confining per-NRP state to the differences rather
+than replicating the entire topology.  Network operators should
+create new NRPs only when strict resource isolation is required,
+ensuring that network-wide resources remain efficiently utilized.<a href="#section-6-4.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-4.2">
+          <p id="section-6-4.2.1">Provisioning: The network controller, not the Network Slice
+Controller (NSC), is responsible for the actual resource
+allocation of NRPs on devices.  It assigns NRPs to the relevant
+interfaces, reserve the bandwidth, and set data-plane selector
+IDs.  NSC conveys the intent through the NRP network model,
+specifically via the "nrp-policy", and the network controller then
+realize the requested allocation.  And for data-plane selector
+IDs, Section 5.2 of <span>[<a href="#I-D.ietf-teas-nrp-scalability" class="cite xref">I-D.ietf-teas-nrp-scalability</a>]</span> recommends
+selecting a data-plane mechanism that minimizes per-NRP
+configuration.  A dedicated IPv6 selector identifier is one
+example that achieves this objective.<a href="#section-6-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-6-4.3">
+          <p id="section-6-4.3.1">Monitoring: The model supports two complementary monitoring
+approaches:<a href="#section-6-4.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6-4.3.2.1">
+              <p id="section-6-4.3.2.1.1">Per-NRP view: Operational state scoped to a single "nrp-id",
+letting the controller present the logical network dedicated to
+that NRP.<a href="#section-6-4.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-6-4.3.2.2">
+              <p id="section-6-4.3.2.2.1">Network-wide view: An extension of the RFC 8345 topology model
+that exposes the mapping between the underlay network and all
+associated NRPs, including per-node and per-link NRP status.<a href="#section-6-4.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+</li>
+      </ul>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-7">
+      <h2 id="name-security-considerations">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-7-1">This section is modeled after the template described in Section 3.7.1
+of <span>[<a href="#RFC9907" class="cite xref">RFC9907</a>]</span>.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">The "ietf-nrp" and "ietf-nrp-device" YANG modules define data models
+that are designed to be accessed via YANG-based management protocols,
+such as the Network Configuration Protocol (NETCONF) <span>[<a href="#RFC6241" class="cite xref">RFC6241</a>]</span> and
+RESTCONF <span>[<a href="#RFC8040" class="cite xref">RFC8040</a>]</span>.  These YANG-based management protocols (1) have
+to use a secure transport layer (e.g., Secure Shell (SSH)
+<span>[<a href="#RFC4252" class="cite xref">RFC4252</a>]</span>, TLS <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>, and QUIC <span>[<a href="#RFC9000" class="cite xref">RFC9000</a>]</span>) and (2) have to
+use mutual authentication.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">The Network Configuration Access Control Model (NACM) <span>[<a href="#RFC8341" class="cite xref">RFC8341</a>]</span>
+provides the means to restrict access for particular NETCONF or
+RESTCONF users to a preconfigured subset of all available NETCONF or
+RESTCONF protocol operations and content.<a href="#section-7-3" class="pilcrow">¶</a></p>
+<p id="section-7-4">There are a number of data nodes defined in this YANG model that are
+writable/creatable/deletable (i.e., config true, which is the
+default).  These data nodes may be considered sensitive or vulnerable
+in some network environments.  Write operations (e.g., edit-config)
+to these data nodes without proper protection can have a negative
+effect on network operations.  The following subtrees and data nodes
+have particular sensitivities/vulnerabilities:<a href="#section-7-4" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-7-5">
+        <dt id="section-7-5.1">nrp-policies:</dt>
+        <dd style="margin-left: 1.5em" id="section-7-5.2">
+          <p id="section-7-5.2.1">Unauthorized creation or modification of NRP policies can allocate
+excessive network resources (bandwidth, buffers, forwarding
+entries), causing denial of service to other services.
+Implementations MUST enforce resource limits and validate quota
+constraints before applying NRP configurations.  NETCONF access
+control SHOULD restrict NRP policy creation to authorized network-
+admin roles only.<a href="#section-7-5.2.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-7-5.3">selector-id and phb-profile:</dt>
+        <dd style="margin-left: 1.5em" id="section-7-5.4">
+          <p id="section-7-5.4.1">Misconfiguration of NRP selector IDs or PHB profiles may cause
+traffic to be forwarded on the wrong NRP, violating isolation
+guarantees and SLOs.  Implementations MUST validate selector ID
+uniqueness within the network scope and prevent overlapping PHB
+configurations that could create ambiguous forwarding rules.<a href="#section-7-5.4.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="section-7-5.5">topology:</dt>
+        <dd style="margin-left: 1.5em" id="section-7-5.6">
+          <p id="section-7-5.6.1">Modification of NRP topology (links, nodes, filters) could reroute
+traffic through unintended paths, bypassing security policies or
+causing congestion.  Operators MUST apply access controls to
+topology modifications and audit all changes.  The model's
+operational state SHOULD be monitored to detect unauthorized
+topology alterations.<a href="#section-7-5.6.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+<p id="section-7-6">The entries in the nodes above include the whole network
+configurations corresponding with the NRP, and indirectly create or
+modify the PE or P device configurations.  Unexpected changes to
+these entries could lead to service disruption and/or network
+misbehavior.<a href="#section-7-6" class="pilcrow">¶</a></p>
+<p id="section-7-7">Some of the readable data nodes in this YANG module may be considered
+sensitive or vulnerable in some network environments.  It is thus
+important to control read access (e.g., via get, get-config, or
+notification) to these data nodes.  Specifically, the following
+subtrees and data nodes have particular sensitivities/
+vulnerabilities:<a href="#section-7-7" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="section-7-8">
+        <dt id="section-7-8.1">Sensitive Data Exposure:</dt>
+        <dd style="margin-left: 1.5em" id="section-7-8.2">
+          <p id="section-7-8.2.1">Operational state data (e.g., utilized bandwidth, delay statistics)
+may reveal sensitive information about network load and customer
+traffic patterns.  Access to operational state SHOULD be restricted
+using NACM rules, limiting visibility to authorized monitoring
+systems.<a href="#section-7-8.2.1" class="pilcrow">¶</a></p>
+</dd>
+      <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="iana-considerations">
+<section id="section-8">
+      <h2 id="name-iana-considerations">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<p id="section-8-1">IANA is requested to register the following URIs in the "ns"
+registry within the "IETF XML Registry" group <span>[<a href="#RFC3688" class="cite xref">RFC3688</a>]</span>:<a href="#section-8-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-8-2">
+<pre>
+URI: urn:ietf:params:xml:ns:yang:ietf-nrp
+Registrant Contact: The IESG.
+XML: N/A, the requested URI is an XML namespace.
+
+URI: urn:ietf:params:xml:ns:yang:ietf-nrp-device
+Registrant Contact: The IESG.
+XML: N/A, the requested URI is an XML namespace.
+</pre><a href="#section-8-2" class="pilcrow">¶</a>
+</div>
+<p id="section-8-3">IANA is requested to register the following YANG modules in the "YANG
+Module Names" registry <span>[<a href="#RFC6020" class="cite xref">RFC6020</a>]</span> within the "YANG Parameters"
+registry group.<a href="#section-8-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-8-4">
+<pre>
+Name: ietf-nrp
+Maintained by IANA?  N
+Namespace: urn:ietf:params:xml:ns:yang:ietf-nrp
+Prefix: nrp
+Reference: RFC XXXX
+
+Name: ietf-nrp-device
+Maintained by IANA?  N
+Namespace: urn:ietf:params:xml:ns:yang:ietf-nrp-device
+Prefix: nrp-dev
+Reference: RFC XXXX
+</pre><a href="#section-8-4" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="section-9">
+      <h2 id="name-acknowledgments">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      </h2>
+<p id="section-9-1">The authors would like to thank Krzysztof Szarkowicz, Jie Dong, Qin
+Wu, Yao Zhao, Zhenbing Li, Adrian Farrel, Tom Petch, Xuesong Geng,
+Italo Busi, and many others for their helpful comments and
+suggestions.<a href="#section-9-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-combined-references">
+<section id="section-10">
+      <h2 id="name-references">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-references" class="section-name selfRef">References</a>
+      </h2>
+<div id="sec-normative-references">
+<section id="section-10.1">
+        <h3 id="name-normative-references">
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.ietf-spring-srv6-yang-base">[I-D.ietf-spring-srv6-yang-base]</dt>
+        <dd>
+<span class="refAuthor">Raza, S. K.</span>, <span class="refAuthor">Rajamanickam, J.</span>, <span class="refAuthor">Matsushima, S.</span>, <span class="refAuthor">Yu, P.</span>, and <span class="refAuthor">X. Liu</span>, <span class="refTitle">"YANG Data Model for SRv6 Base"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-spring-srv6-yang-base-02</span>, <time datetime="2026-05-14" class="refDate">14 May 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-spring-srv6-yang-base-02">https://datatracker.ietf.org/doc/html/draft-ietf-spring-srv6-yang-base-02</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-teas-yang-topology-filter">[I-D.ietf-teas-yang-topology-filter]</dt>
+        <dd>
+<span class="refAuthor">Beeram, V. P.</span>, <span class="refAuthor">Saad, T.</span>, <span class="refAuthor">Gandhi, R.</span>, and <span class="refAuthor">X. Liu</span>, <span class="refTitle">"YANG Data Model for Topology Filter"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-teas-yang-topology-filter-04</span>, <time datetime="2026-11-01" class="refDate">1 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-topology-filter-04">https://datatracker.ietf.org/doc/html/draft-ietf-teas-yang-topology-filter-04</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3688">[RFC3688]</dt>
+        <dd>
+<span class="refAuthor">Mealling, M.</span>, <span class="refTitle">"The IETF XML Registry"</span>, <span class="seriesInfo">BCP 81</span>, <span class="seriesInfo">RFC 3688</span>, <span class="seriesInfo">DOI 10.17487/RFC3688</span>, <time datetime="2004-01" class="refDate">January 2004</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3688">https://www.rfc-editor.org/rfc/rfc3688</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4915">[RFC4915]</dt>
+        <dd>
+<span class="refAuthor">Psenak, P.</span>, <span class="refAuthor">Mirtorabi, S.</span>, <span class="refAuthor">Roy, A.</span>, <span class="refAuthor">Nguyen, L.</span>, and <span class="refAuthor">P. Pillay-Esnault</span>, <span class="refTitle">"Multi-Topology (MT) Routing in OSPF"</span>, <span class="seriesInfo">RFC 4915</span>, <span class="seriesInfo">DOI 10.17487/RFC4915</span>, <time datetime="2007-06" class="refDate">June 2007</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4915">https://www.rfc-editor.org/rfc/rfc4915</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5120">[RFC5120]</dt>
+        <dd>
+<span class="refAuthor">Przygienda, T.</span>, <span class="refAuthor">Shen, N.</span>, and <span class="refAuthor">N. Sheth</span>, <span class="refTitle">"M-ISIS: Multi Topology (MT) Routing in Intermediate System to Intermediate Systems (IS-ISs)"</span>, <span class="seriesInfo">RFC 5120</span>, <span class="seriesInfo">DOI 10.17487/RFC5120</span>, <time datetime="2008-02" class="refDate">February 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5120">https://www.rfc-editor.org/rfc/rfc5120</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6020">[RFC6020]</dt>
+        <dd>
+<span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refTitle">"YANG - A Data Modeling Language for the Network Configuration Protocol (NETCONF)"</span>, <span class="seriesInfo">RFC 6020</span>, <span class="seriesInfo">DOI 10.17487/RFC6020</span>, <time datetime="2010-10" class="refDate">October 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6020">https://www.rfc-editor.org/rfc/rfc6020</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6241">[RFC6241]</dt>
+        <dd>
+<span class="refAuthor">Enns, R., Ed.</span>, <span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refAuthor">Schoenwaelder, J., Ed.</span>, and <span class="refAuthor">A. Bierman, Ed.</span>, <span class="refTitle">"Network Configuration Protocol (NETCONF)"</span>, <span class="seriesInfo">RFC 6241</span>, <span class="seriesInfo">DOI 10.17487/RFC6241</span>, <time datetime="2011-06" class="refDate">June 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6241">https://www.rfc-editor.org/rfc/rfc6241</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7950">[RFC7950]</dt>
+        <dd>
+<span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refTitle">"The YANG 1.1 Data Modeling Language"</span>, <span class="seriesInfo">RFC 7950</span>, <span class="seriesInfo">DOI 10.17487/RFC7950</span>, <time datetime="2016-08" class="refDate">August 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7950">https://www.rfc-editor.org/rfc/rfc7950</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7951">[RFC7951]</dt>
+        <dd>
+<span class="refAuthor">Lhotka, L.</span>, <span class="refTitle">"JSON Encoding of Data Modeled with YANG"</span>, <span class="seriesInfo">RFC 7951</span>, <span class="seriesInfo">DOI 10.17487/RFC7951</span>, <time datetime="2016-08" class="refDate">August 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7951">https://www.rfc-editor.org/rfc/rfc7951</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+        <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8294">[RFC8294]</dt>
+        <dd>
+<span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Qu, Y.</span>, <span class="refAuthor">Lindem, A.</span>, <span class="refAuthor">Hopps, C.</span>, and <span class="refAuthor">L. Berger</span>, <span class="refTitle">"Common YANG Data Types for the Routing Area"</span>, <span class="seriesInfo">RFC 8294</span>, <span class="seriesInfo">DOI 10.17487/RFC8294</span>, <time datetime="2017-12" class="refDate">December 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8294">https://www.rfc-editor.org/rfc/rfc8294</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8340">[RFC8340]</dt>
+        <dd>
+<span class="refAuthor">Bjorklund, M.</span> and <span class="refAuthor">L. Berger, Ed.</span>, <span class="refTitle">"YANG Tree Diagrams"</span>, <span class="seriesInfo">BCP 215</span>, <span class="seriesInfo">RFC 8340</span>, <span class="seriesInfo">DOI 10.17487/RFC8340</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8340">https://www.rfc-editor.org/rfc/rfc8340</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8341">[RFC8341]</dt>
+        <dd>
+<span class="refAuthor">Bierman, A.</span> and <span class="refAuthor">M. Bjorklund</span>, <span class="refTitle">"Network Configuration Access Control Model"</span>, <span class="seriesInfo">STD 91</span>, <span class="seriesInfo">RFC 8341</span>, <span class="seriesInfo">DOI 10.17487/RFC8341</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8341">https://www.rfc-editor.org/rfc/rfc8341</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8342">[RFC8342]</dt>
+        <dd>
+<span class="refAuthor">Bjorklund, M.</span>, <span class="refAuthor">Schoenwaelder, J.</span>, <span class="refAuthor">Shafer, P.</span>, <span class="refAuthor">Watsen, K.</span>, and <span class="refAuthor">R. Wilton</span>, <span class="refTitle">"Network Management Datastore Architecture (NMDA)"</span>, <span class="seriesInfo">RFC 8342</span>, <span class="seriesInfo">DOI 10.17487/RFC8342</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8342">https://www.rfc-editor.org/rfc/rfc8342</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8343">[RFC8343]</dt>
+        <dd>
+<span class="refAuthor">Bjorklund, M.</span>, <span class="refTitle">"A YANG Data Model for Interface Management"</span>, <span class="seriesInfo">RFC 8343</span>, <span class="seriesInfo">DOI 10.17487/RFC8343</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8343">https://www.rfc-editor.org/rfc/rfc8343</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8345">[RFC8345]</dt>
+        <dd>
+<span class="refAuthor">Clemm, A.</span>, <span class="refAuthor">Medved, J.</span>, <span class="refAuthor">Varga, R.</span>, <span class="refAuthor">Bahadur, N.</span>, <span class="refAuthor">Ananthakrishnan, H.</span>, and <span class="refAuthor">X. Liu</span>, <span class="refTitle">"A YANG Data Model for Network Topologies"</span>, <span class="seriesInfo">RFC 8345</span>, <span class="seriesInfo">DOI 10.17487/RFC8345</span>, <time datetime="2018-03" class="refDate">March 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8345">https://www.rfc-editor.org/rfc/rfc8345</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8519">[RFC8519]</dt>
+        <dd>
+<span class="refAuthor">Jethanandani, M.</span>, <span class="refAuthor">Agarwal, S.</span>, <span class="refAuthor">Huang, L.</span>, and <span class="refAuthor">D. Blair</span>, <span class="refTitle">"YANG Data Model for Network Access Control Lists (ACLs)"</span>, <span class="seriesInfo">RFC 8519</span>, <span class="seriesInfo">DOI 10.17487/RFC8519</span>, <time datetime="2019-03" class="refDate">March 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8519">https://www.rfc-editor.org/rfc/rfc8519</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8776">[RFC8776]</dt>
+        <dd>
+<span class="refAuthor">Saad, T.</span>, <span class="refAuthor">Gandhi, R.</span>, <span class="refAuthor">Liu, X.</span>, <span class="refAuthor">Beeram, V.</span>, and <span class="refAuthor">I. Bryskin</span>, <span class="refTitle">"Common YANG Data Types for Traffic Engineering"</span>, <span class="seriesInfo">RFC 8776</span>, <span class="seriesInfo">DOI 10.17487/RFC8776</span>, <time datetime="2020-06" class="refDate">June 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8776">https://www.rfc-editor.org/rfc/rfc8776</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9181">[RFC9181]</dt>
+        <dd>
+<span class="refAuthor">Barguil, S.</span>, <span class="refAuthor">Gonzalez de Dios, O., Ed.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"A Common YANG Data Model for Layer 2 and Layer 3 VPNs"</span>, <span class="seriesInfo">RFC 9181</span>, <span class="seriesInfo">DOI 10.17487/RFC9181</span>, <time datetime="2022-02" class="refDate">February 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9181">https://www.rfc-editor.org/rfc/rfc9181</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9543">[RFC9543]</dt>
+        <dd>
+<span class="refAuthor">Farrel, A., Ed.</span>, <span class="refAuthor">Drake, J., Ed.</span>, <span class="refAuthor">Rokui, R.</span>, <span class="refAuthor">Homma, S.</span>, <span class="refAuthor">Makhijani, K.</span>, <span class="refAuthor">Contreras, L.</span>, and <span class="refAuthor">J. Tantsura</span>, <span class="refTitle">"A Framework for Network Slices in Networks Built from IETF Technologies"</span>, <span class="seriesInfo">RFC 9543</span>, <span class="seriesInfo">DOI 10.17487/RFC9543</span>, <time datetime="2024-03" class="refDate">March 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9543">https://www.rfc-editor.org/rfc/rfc9543</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9911">[RFC9911]</dt>
+      <dd>
+<span class="refAuthor">Schönwälder, J., Ed.</span>, <span class="refTitle">"Common YANG Data Types"</span>, <span class="seriesInfo">RFC 9911</span>, <span class="seriesInfo">DOI 10.17487/RFC9911</span>, <time datetime="2025-12" class="refDate">December 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9911">https://www.rfc-editor.org/rfc/rfc9911</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="sec-informative-references">
+<section id="section-10.2">
+        <h3 id="name-informative-references">
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.ietf-6man-enhanced-vpn-vtn-id">[I-D.ietf-6man-enhanced-vpn-vtn-id]</dt>
+        <dd>
+<span class="refAuthor">Dong, J.</span>, <span class="refAuthor">Li, Z.</span>, <span class="refAuthor">Xie, C.</span>, <span class="refAuthor">Ma, C.</span>, and <span class="refAuthor">G. S. Mishra</span>, <span class="refTitle">"Carrying Network Attribute Context Information in IPv6 Extension Headers and its Applicability to Network Resource Partitions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-6man-enhanced-vpn-vtn-id-21</span>, <time datetime="2026-12-07" class="refDate">7 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-6man-enhanced-vpn-vtn-id-21">https://datatracker.ietf.org/doc/html/draft-ietf-6man-enhanced-vpn-vtn-id-21</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-lsr-isis-sr-vtn-mt">[I-D.ietf-lsr-isis-sr-vtn-mt]</dt>
+        <dd>
+<span class="refAuthor">Xie, C.</span>, <span class="refAuthor">Ma, C.</span>, <span class="refAuthor">Dong, J.</span>, and <span class="refAuthor">Z. Li</span>, <span class="refTitle">"Applicability of IS-IS Multi-Topology (MT) for Segment Routing based Network Resource Partition (NRP)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-lsr-isis-sr-vtn-mt-13</span>, <time datetime="2026-12-01" class="refDate">1 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-lsr-isis-sr-vtn-mt-13">https://datatracker.ietf.org/doc/html/draft-ietf-lsr-isis-sr-vtn-mt-13</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-mpls-mna-nrp-selector">[I-D.ietf-mpls-mna-nrp-selector]</dt>
+        <dd>
+<span class="refAuthor">Li, T.</span>, <span class="refAuthor">Beeram, V. P.</span>, <span class="refAuthor">Drake, J.</span>, <span class="refAuthor">Saad, T.</span>, and <span class="refAuthor">I. Meilik</span>, <span class="refTitle">"MPLS Network Actions for Network Resource Partition Selector"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mpls-mna-nrp-selector-07</span>, <time datetime="2026-06-11" class="refDate">11 June 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mpls-mna-nrp-selector-07">https://datatracker.ietf.org/doc/html/draft-ietf-mpls-mna-nrp-selector-07</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-mpls-mna-psd-nrp-selector">[I-D.ietf-mpls-mna-psd-nrp-selector]</dt>
+        <dd>
+<span class="refAuthor">Li, Z.</span> and <span class="refAuthor">J. Dong</span>, <span class="refTitle">"Carrying NRP related Information in MPLS Packets"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mpls-mna-psd-nrp-selector-01</span>, <time datetime="2026-03-02" class="refDate">2 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mpls-mna-psd-nrp-selector-01">https://datatracker.ietf.org/doc/html/draft-ietf-mpls-mna-psd-nrp-selector-01</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-spring-sr-for-enhanced-vpn">[I-D.ietf-spring-sr-for-enhanced-vpn]</dt>
+        <dd>
+<span class="refAuthor">Dong, J.</span>, <span class="refAuthor">Miyasaka, T.</span>, <span class="refAuthor">Zhu, Y.</span>, <span class="refAuthor">Qin, F.</span>, and <span class="refAuthor">Z. Li</span>, <span class="refTitle">"Segment Routing based Network Resource Partition (NRP) for Enhanced VPN"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-spring-sr-for-enhanced-vpn-12</span>, <time datetime="2026-10-15" class="refDate">15 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-spring-sr-for-enhanced-vpn-12">https://datatracker.ietf.org/doc/html/draft-ietf-spring-sr-for-enhanced-vpn-12</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-teas-nrp-scalability">[I-D.ietf-teas-nrp-scalability]</dt>
+        <dd>
+<span class="refAuthor">Dong, J.</span>, <span class="refAuthor">Li, Z.</span>, and <span class="refAuthor">L. Gong</span>, <span class="refTitle">"Scalability Considerations for Network Resource Partition"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-teas-nrp-scalability-11</span>, <time datetime="2026-11-17" class="refDate">17 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-nrp-scalability-11">https://datatracker.ietf.org/doc/html/draft-ietf-teas-nrp-scalability-11</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-teas-ns-ip-mpls">[I-D.ietf-teas-ns-ip-mpls]</dt>
+        <dd>
+<span class="refAuthor">Saad, T.</span>, <span class="refAuthor">Beeram, V. P.</span>, <span class="refAuthor">Dong, J.</span>, <span class="refAuthor">Halpern, J. M.</span>, and <span class="refAuthor">S. Peng</span>, <span class="refTitle">"Realizing Network Slices in IP/MPLS Networks"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-teas-ns-ip-mpls-10</span>, <time datetime="2026-09-28" class="refDate">28 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-teas-ns-ip-mpls-10">https://datatracker.ietf.org/doc/html/draft-ietf-teas-ns-ip-mpls-10</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC3644">[RFC3644]</dt>
+        <dd>
+<span class="refAuthor">Snir, Y.</span>, <span class="refAuthor">Ramberg, Y.</span>, <span class="refAuthor">Strassner, J.</span>, <span class="refAuthor">Cohen, R.</span>, and <span class="refAuthor">B. Moore</span>, <span class="refTitle">"Policy Quality of Service (QoS) Information Model"</span>, <span class="seriesInfo">RFC 3644</span>, <span class="seriesInfo">DOI 10.17487/RFC3644</span>, <time datetime="2003-11" class="refDate">November 2003</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3644">https://www.rfc-editor.org/rfc/rfc3644</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4252">[RFC4252]</dt>
+        <dd>
+<span class="refAuthor">Ylonen, T.</span> and <span class="refAuthor">C. Lonvick, Ed.</span>, <span class="refTitle">"The Secure Shell (SSH) Authentication Protocol"</span>, <span class="seriesInfo">RFC 4252</span>, <span class="seriesInfo">DOI 10.17487/RFC4252</span>, <time datetime="2006-01" class="refDate">January 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4252">https://www.rfc-editor.org/rfc/rfc4252</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7224">[RFC7224]</dt>
+        <dd>
+<span class="refAuthor">Bjorklund, M.</span>, <span class="refTitle">"IANA Interface Type YANG Module"</span>, <span class="seriesInfo">RFC 7224</span>, <span class="seriesInfo">DOI 10.17487/RFC7224</span>, <time datetime="2014-05" class="refDate">May 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7224">https://www.rfc-editor.org/rfc/rfc7224</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8040">[RFC8040]</dt>
+        <dd>
+<span class="refAuthor">Bierman, A.</span>, <span class="refAuthor">Bjorklund, M.</span>, and <span class="refAuthor">K. Watsen</span>, <span class="refTitle">"RESTCONF Protocol"</span>, <span class="seriesInfo">RFC 8040</span>, <span class="seriesInfo">DOI 10.17487/RFC8040</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8040">https://www.rfc-editor.org/rfc/rfc8040</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8309">[RFC8309]</dt>
+        <dd>
+<span class="refAuthor">Wu, Q.</span>, <span class="refAuthor">Liu, W.</span>, and <span class="refAuthor">A. Farrel</span>, <span class="refTitle">"Service Models Explained"</span>, <span class="seriesInfo">RFC 8309</span>, <span class="seriesInfo">DOI 10.17487/RFC8309</span>, <time datetime="2018-01" class="refDate">January 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8309">https://www.rfc-editor.org/rfc/rfc8309</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8446">[RFC8446]</dt>
+        <dd>
+<span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 8446</span>, <span class="seriesInfo">DOI 10.17487/RFC8446</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8446">https://www.rfc-editor.org/rfc/rfc8446</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9000">[RFC9000]</dt>
+        <dd>
+<span class="refAuthor">Iyengar, J., Ed.</span> and <span class="refAuthor">M. Thomson, Ed.</span>, <span class="refTitle">"QUIC: A UDP-Based Multiplexed and Secure Transport"</span>, <span class="seriesInfo">RFC 9000</span>, <span class="seriesInfo">DOI 10.17487/RFC9000</span>, <time datetime="2021-05" class="refDate">May 2021</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9350">[RFC9350]</dt>
+        <dd>
+<span class="refAuthor">Psenak, P., Ed.</span>, <span class="refAuthor">Hegde, S.</span>, <span class="refAuthor">Filsfils, C.</span>, <span class="refAuthor">Talaulikar, K.</span>, and <span class="refAuthor">A. Gulko</span>, <span class="refTitle">"IGP Flexible Algorithm"</span>, <span class="seriesInfo">RFC 9350</span>, <span class="seriesInfo">DOI 10.17487/RFC9350</span>, <time datetime="2023-02" class="refDate">February 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9350">https://www.rfc-editor.org/rfc/rfc9350</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9907">[RFC9907]</dt>
+      <dd>
+<span class="refAuthor">Bierman, A.</span>, <span class="refAuthor">Boucadair, M., Ed.</span>, and <span class="refAuthor">Q. Wu</span>, <span class="refTitle">"Guidelines for Authors and Reviewers of Documents Containing YANG Data Models"</span>, <span class="seriesInfo">BCP 216</span>, <span class="seriesInfo">RFC 9907</span>, <span class="seriesInfo">DOI 10.17487/RFC9907</span>, <time datetime="2026-03" class="refDate">March 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9907">https://www.rfc-editor.org/rfc/rfc9907</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
+</section>
+</div>
+<div id="examples">
+<section id="appendix-A">
+      <h2 id="name-examples">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-examples" class="section-name selfRef">Examples</a>
+      </h2>
+<p id="appendix-A-1">This section provides example instance data trees in JSON encoding
+<span>[<a href="#RFC7951" class="cite xref">RFC7951</a>]</span> for the NRP YANG models defined in this document.  The
+examples illustrate three typical scenarios:<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-A-2.1">
+          <p id="appendix-A-2.1.1">Example 1: A network-level NRP policy with Hybrid Partition mode
+for low-latency services using SRv6 and Flex-Algo.<a href="#appendix-A-2.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-2.2">
+          <p id="appendix-A-2.2.1">Example 2: A network-level NRP policy with Control-Plane Partition
+mode for high-bandwidth services using topology filter.<a href="#appendix-A-2.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-2.3">
+          <p id="appendix-A-2.3.1">Example 3: A device-level NRP Policies with per-Interface
+configuration.<a href="#appendix-A-2.3.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-A-3"><a href="#fig-net" class="auto internal xref">Figure 12</a> shows an example of three nodes NRPs network: D1, D2, and
+D3.<a href="#appendix-A-3" class="pilcrow">¶</a></p>
+<span id="name-example-of-nrps-network"></span><div id="fig-net">
+<figure id="figure-12">
+        <div class="alignLeft art-text artwork" id="appendix-A-4.1">
+<pre>
+             +------------+                   +------------+
+             |     D1     |                   |     D2     |
+            /-\          /-\                 /-\          /-\
+            | | 1-0-1    | |----------------&gt;| | 2-1-1    | |
+            | |    1-2-1 | |&lt;----------------| |    2-0-1 | |
+            \-/  1-3-1   \-/                 \-/  2-3-1   \-/
+             |   /----\   |                   |   /----\   |
+             +---|    |---+                   +---|    |---+
+                 \----/                           \----/
+                  |  |                             |  |
+                  |  |                             |  |
+                  |  |                             |  |
+                  |  |       +------------+        |  |
+                  |  |       |     D3     |        |  |
+                  |  |      /-\          /-\       |  |
+                  |  +-----&gt;| | 3-1-1    | |-------+  |
+                  +---------| |    3-2-1 | |&lt;---------+
+                            \-/          \-/
+                             |            |
+                             +------------+
+</pre>
+</div>
+<figcaption><a href="#figure-12" class="selfRef">Figure 12</a>:
+<a href="#name-example-of-nrps-network" class="selfRef">Example of NRPs Network</a>
+        </figcaption></figure>
+</div>
+<div id="network-level-nrp-policy-with-hybrid-partition-example">
+<section id="appendix-A.1">
+        <h3 id="name-network-level-nrp-policy-wi">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-network-level-nrp-policy-wi" class="section-name selfRef">Network-Level NRP Policy with Hybrid Partition Example</a>
+        </h3>
+<p id="appendix-A.1-1"><a href="#fig-ex1" class="auto internal xref">Figure 13</a> shows an example of a hybrid NRP named "NRP1-Low-Latency".
+It uses an SRv6 SID as the traffic selector and associates the NRP
+with an IGP Flexible Algorithm (Algo 128) to compute low-latency
+paths.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<span id="name-example-of-a-message-body-t"></span><div id="fig-ex1">
+<figure id="figure-13">
+          <div class="lang-json sourcecode" id="appendix-A.1-2.1">
+<pre>
+{
+  "ietf-network:networks": {
+    "ietf-nrp:nrp-policies": {
+      "qos-profiles": {
+        "phb-profile-identifier": [
+          {
+            "id": "high-bandwidth"
+          },
+          {
+            "id": "low-latency"
+          },
+          {
+            "id": "standard"
+          }
+        ]
+      },
+      "nrp-policy": [
+        {
+          "name": "NRP1-Low-Latency",
+          "nrp-id": 100,
+          "mode": "ietf-nrp:hybrid-plane-partition",
+          "resource-reservation": {
+            "maximum-bandwidth": "1000000000"
+          },
+          "selector-id": {
+            "ipv6": {
+              "srv6-sid": [
+                "2001:db8:100:0:0:0:0:0/128"
+              ]
+            }
+          },
+          "phb-profile": "low-latency",
+          "topology": {
+            "igp-congruent": {
+              "algo-id": 128,
+              "sharing": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+</pre>
+</div>
+<figcaption><a href="#figure-13" class="selfRef">Figure 13</a>:
+<a href="#name-example-of-a-message-body-t" class="selfRef">Example of a Message Body to Create a Hybrid NRP Policy</a>
+          </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="network-level-nrp-policy-with-control-plane-partition-example">
+<section id="appendix-A.2">
+        <h3 id="name-network-level-nrp-policy-wit">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-network-level-nrp-policy-wit" class="section-name selfRef">Network-Level NRP Policy with Control-Plane Partition Example</a>
+        </h3>
+<p id="appendix-A.2-1"><a href="#fig-ex2" class="auto internal xref">Figure 14</a> shows a NRP policy named "NRP2-High-Bandwidth" with control
+plane partition mode.  It relies on a topology filter to select a
+subset of network links capable of supporting large bandwidth
+reservations.  The topology filters is configured using "ietf-
+topology-filter" defined in <span>[<a href="#I-D.ietf-teas-yang-topology-filter" class="cite xref">I-D.ietf-teas-yang-topology-filter</a>]</span>.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<span id="name-example-of-a-message-body-to"></span><div id="fig-ex2">
+<figure id="figure-14">
+          <div class="breakable lang-json sourcecode" id="appendix-A.2-2.1">
+<pre>
+{
+  "ietf-network:networks": {
+    "ietf-topology-filter:topology-filters": {
+      "topology-filter": [
+        {
+          "name": "example-topo-filter-1",
+          "topology-ref": {
+            "igp-domain-identifier": {
+              "protocol-id": "ospfv3",
+              "instance-id": 1,
+              "division-id": 0,
+              "algo-number": 128,
+              "mt-id": 0
+            }
+          },
+          "include-any": {
+            "node-prefix": [
+              "2001:db8:d1::/48",
+              "2001:db8:d2::/48",
+              "2001:db8:d3::/48"
+            ]
+          }
+        }
+      ]
+    },
+    "ietf-nrp:nrp-policies": {
+      "qos-profiles": {
+        "phb-profile-identifier": [
+          {
+            "id": "high-bandwidth"
+          },
+          {
+            "id": "low-latency"
+          },
+          {
+            "id": "standard"
+          }
+        ]
+      },
+      "nrp-policy": [
+        {
+          "name": "NRP2-High-Bandwidth",
+          "nrp-id": 200,
+          "mode": "ietf-nrp:control-plane-partition",
+          "resource-reservation": {
+            "maximum-bandwidth": "10000000000"
+          },
+          "phb-profile": "high-bandwidth",
+          "topology": {
+            "filters": {
+              "filter": [
+                {
+                  "filter-ref": "example-topo-filter-1",
+                  "resource-reservation": {
+                    "maximum-bandwidth": "10000000000"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+</pre>
+</div>
+<figcaption><a href="#figure-14" class="selfRef">Figure 14</a>:
+<a href="#name-example-of-a-message-body-to" class="selfRef">Example of a Message Body to Create Network-Level NRP Policy with Control-Plane Partition</a>
+          </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="device-level-nrp-policy-example">
+<section id="appendix-A.3">
+        <h3 id="name-device-level-nrp-policy-exa">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-device-level-nrp-policy-exa" class="section-name selfRef">Device-Level NRP Policy Example</a>
+        </h3>
+<p id="appendix-A.3-1"><a href="#fig-ex3" class="auto internal xref">Figure 15</a> shows the configuration of two NRP policies on a router
+using the "ietf-nrp-device" module.  The interfaces of the router are
+configured using the "ietf-interfaces" module <span>[<a href="#RFC8343" class="cite xref">RFC8343</a>]</span>, and the
+interface type is specified using the "iana-if-type" module
+<span>[<a href="#RFC7224" class="cite xref">RFC7224</a>]</span>.  In this example, NRP-Premium-Service provides high-
+priority service on interfaces GE0/0/0 and GE0/0/1, while NRP-
+Standard-Service provides standard service on interface GE0/0/2.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<span id="name-example-of-a-message-body-to-"></span><div id="fig-ex3">
+<figure id="figure-15">
+          <div class="breakable lang-json sourcecode" id="appendix-A.3-2.1">
+<pre>
+{
+  "ietf-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "GigabitEthernet0/0/0/0",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true
+      },
+      {
+        "name": "GigabitEthernet0/0/0/1",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true
+      },
+      {
+        "name": "GigabitEthernet0/0/0/2",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true
+      }
+    ]
+  },
+  "ietf-nrp-device:nrp-policies": {
+    "qos-profiles": {
+      "phb-profile-identifier": [
+        {
+          "id": "High-Priority-PHB"
+        },
+        {
+          "id": "Standard-PHB"
+        }
+      ]
+    },
+    "nrp-policy": [
+      {
+        "name": "NRP-Premium-Service",
+        "nrp-id": 100,
+        "resource-reservation": {
+          "maximum-bandwidth-percent": 20
+        },
+        "selector-id": {
+          "ipv6": {
+            "ipv6-hbh-eh": 100
+          }
+        },
+        "phb-profile": "High-Priority-PHB",
+        "igp-congruent": {
+          "algo-id": 128,
+          "sharing": false
+        },
+        "interfaces": {
+          "interface": [
+            {
+              "interface": "GigabitEthernet0/0/0/0",
+              "resource-reservation": {
+                "maximum-bandwidth-percent": 40
+              },
+              "selector-id": {
+                "ipv6": {
+                  "ipv6-hbh-eh": 101
+                }
+              },
+              "phb-profile": "High-Priority-PHB"
+            },
+            {
+              "interface": "GigabitEthernet0/0/0/1",
+              "resource-reservation": {
+                "maximum-bandwidth-percent": 30
+              },
+              "selector-id": {
+                "ipv6": {
+                  "ipv6-hbh-eh": 102
+                }
+              },
+              "phb-profile": "High-Priority-PHB"
+            }
+          ]
+        }
+      },
+      {
+        "name": "NRP-Standard-Service",
+        "nrp-id": 300,
+        "resource-reservation": {
+          "maximum-bandwidth-percent": 50
+        },
+        "selector-id": {
+          "ipv6": {
+            "ipv6-hbh-eh": 300
+          }
+        },
+        "phb-profile": "Standard-PHB",
+        "interfaces": {
+          "interface": [
+            {
+              "interface": "GigabitEthernet0/0/0/2",
+              "resource-reservation": {
+                "maximum-bandwidth-percent": 50
+              },
+              "selector-id": {
+                "ipv6": {
+                  "ipv6-hbh-eh": 301
+                }
+              },
+              "phb-profile": "Standard-PHB"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+</pre>
+</div>
+<figcaption><a href="#figure-15" class="selfRef">Figure 15</a>:
+<a href="#name-example-of-a-message-body-to-" class="selfRef">Example of a Message Body to Create Device NRP Policy</a>
+          </figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="nrps-yang-module-tree">
+<section id="appendix-B">
+      <h2 id="name-nrps-yang-module-tree">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-nrps-yang-module-tree" class="section-name selfRef">NRPs YANG Module Tree</a>
+      </h2>
+<p id="appendix-B-1"><a href="#fig-tree-nrp" class="auto internal xref">Figure 16</a> shows the full tree diagram of the NRPs YANG model defined
+in module "ietf-nrp.yang".<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<span id="name-full-tree-of-the-ietf-nrp-y"></span><div id="fig-tree-nrp">
+<figure id="figure-16">
+        <div class="alignLeft art-ascii-art art-text artwork" id="appendix-B-2.1">
+<pre>
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+module: ietf-nrp
+
+  augment /nw:networks:
+    +--rw nrp-policies
+       +--rw qos-profiles
+       |  +--rw phb-profile-identifier* [id]
+       |     +--rw id    string
+       +--rw nrp-policy* [name]
+          +--rw name                    string
+          +--rw nrp-id                  uint32
+          +--rw mode                    identityref
+          +--rw resource-reservation
+          |  +--rw (max-bw-type)?
+          |     +--:(bw-value)
+          |     |  +--rw maximum-bandwidth?           uint64
+          |     +--:(bw-percentage)
+          |        +--rw maximum-bandwidth-percent?
+          |                rt-types:percentage
+          +--rw selector-id
+          |  +--rw ipv4-derived {ipv4-selector}?
+          |  |  +--rw destination-prefix*   inet:ipv4-prefix
+          |  +--rw ipv6
+          |  |       {ipv6-hbh-selector or srv6-selector or
+ipv6-destination-selector}?
+          |  |  +--rw (selector-type)?
+          |  |     +--:(dedicated) {ipv6-hbh-selector}?
+          |  |     |  +--rw ipv6-hbh-eh?          uint32
+          |  |     +--:(srv6-derived) {srv6-selector}?
+          |  |     |  +--rw srv6-sid*             srv6-types:srv6-sid
+          |  |     +--:(ipv6-destination-derived)
+          |  |              {ipv6-destination-selector}?
+          |  |        +--rw destination-prefix*   inet:ipv6-prefix
+          |  +--rw mpls
+          |  |       {mpls-mna-selector or mpls-post-stack-selector}?
+          |  |  +--rw (mpls-encapsulation)?
+          |  |     +--:(mna-in-stack) {mpls-mna-selector}?
+          |  |     |  +--rw in-stack-identifier?     uint32
+          |  |     |  +--rw identifier-format?       enumeration
+          |  |     +--:(post-stack) {mpls-post-stack-selector}?
+          |  |        +--rw post-stack-identifier?   uint32
+          |  +--rw acl-ref*        acl-ref {acl-selector}?
+          +--rw phb-profile?            leafref
+          +--rw topology
+             +--rw igp-congruent!
+             |  +--rw multi-topology-id?   uint32
+             |  +--rw algo-id?             uint32
+             |  +--rw sharing?             boolean
+             +--rw (topology-type)?
+                +--:(selection)
+                |  +--rw select
+                |     +--rw topology-group* [group-id]
+                |        +--rw group-id                string
+                |        +--rw network-ref?
+                |        |       -&gt; /nw:networks/network/network-id
+                |        +--rw link* [link-ref]
+                |        |  +--rw link-ref    leafref
+                |        +--rw resource-reservation
+                |        |  +--rw (max-bw-type)?
+                |        |     +--:(bw-value)
+                |        |     |  +--rw maximum-bandwidth?
+                |        |     |          uint64
+                |        |     +--:(bw-percentage)
+                |        |        +--rw maximum-bandwidth-percent?
+                |        |                rt-types:percentage
+                |        +--rw link-partition-type?    identityref
+                |        +--rw phb-profile?            leafref
+                +--:(filter)
+                   +--rw filters
+                      +--rw filter* [filter-ref]
+                         +--rw filter-ref
+                         |       topo-filter-ref
+                         +--rw resource-reservation
+                         |  +--rw (max-bw-type)?
+                         |     +--:(bw-value)
+                         |     |  +--rw maximum-bandwidth?
+                         |     |          uint64
+                         |     +--:(bw-percentage)
+                         |        +--rw maximum-bandwidth-percent?
+                         |                rt-types:percentage
+                         +--rw selector-id
+                         |  +--rw ipv4-derived {ipv4-selector}?
+                         |  |  +--rw destination-prefix*
+                         |  |          inet:ipv4-prefix
+                         |  +--rw ipv6
+                         |  |       {ipv6-hbh-selector or srv6-\
+                                                          selector or
+ipv6-destination-selector}?
+                         |  |  +--rw (selector-type)?
+                         |  |     +--:(dedicated)
+                         |  |     |        {ipv6-hbh-selector}?
+                         |  |     |  +--rw ipv6-hbh-eh?
+                         |  |     |          uint32
+                         |  |     +--:(srv6-derived) {srv6-selector}?
+                         |  |     |  +--rw srv6-sid*
+                         |  |     |          srv6-types:srv6-sid
+                         |  |     +--:(ipv6-destination-derived)
+                         |  |              {ipv6-destination-\
+                                                           selector}?
+                         |  |        +--rw destination-prefix*
+                         |  |                inet:ipv6-prefix
+                         |  +--rw mpls
+                         |  |       {mpls-mna-selector or mpls-post-\
+                                                     stack-selector}?
+                         |  |  +--rw (mpls-encapsulation)?
+                         |  |     +--:(mna-in-stack)
+                         |  |     |        {mpls-mna-selector}?
+                         |  |     |  +--rw in-stack-identifier?
+                         |  |     |  |       uint32
+                         |  |     |  +--rw identifier-format?
+                         |  |     |          enumeration
+                         |  |     +--:(post-stack)
+                         |  |              {mpls-post-stack-selector\
+                                                                   }?
+                         |  |        +--rw post-stack-identifier?
+                         |  |                uint32
+                         |  +--rw acl-ref*        acl-ref
+                         |          {acl-selector}?
+                         +--rw phb-profile?            leafref
+  augment /nw:networks/nw:network/nw:network-types:
+    +--rw nrp!
+  augment /nw:networks/nw:network/nw:node:
+    +--ro (nrp-attachment-type)?
+       +--:(single-nrp)
+       |  +--ro nrp-node-attributes
+       |     +--ro selector-id
+       |        +--ro srv6?                srv6-types:srv6-sid
+       |        +--ro mpls-nrp-selector?   uint32
+       +--:(multi-nrp)
+          +--ro node-nrp-list
+             +--ro nrp* [nrp-id]
+                +--ro nrp-id                 uint32
+                +--ro nrp-node-attributes
+                   +--ro selector-id
+                      +--ro srv6?                srv6-types:srv6-sid
+                      +--ro mpls-nrp-selector?   uint32
+  augment /nw:networks/nw:network/nt:link:
+    +--ro (nrp-attachment-type)?
+       +--:(single-nrp)
+       |  +--ro nrp-link-attributes
+       |     +--ro link-partition-type?   identityref
+       |     +--ro bandwidth-value?       uint64
+       |     +--ro selector-id
+       |     |  +--ro srv6?                srv6-types:srv6-sid
+       |     |  +--ro mpls-nrp-selector?   uint32
+       |     +--ro statistics
+       |        +--ro status
+       |        |  +--ro admin-status
+       |        |  |  +--ro status?        identityref
+       |        |  |  +--ro last-change?   yang:date-and-time
+       |        |  +--ro oper-status
+       |        |     +--ro status?        identityref
+       |        |     +--ro last-change?   yang:date-and-time
+       |        +--ro one-way-available-bandwidth?   uint64
+       |        +--ro one-way-utilized-bandwidth?    uint64
+       |        +--ro one-way-min-delay?             uint32
+       |        +--ro one-way-max-delay?             uint32
+       |        +--ro one-way-delay-variation?       uint32
+       |        +--ro one-way-packet-loss?           decimal64
+       +--:(multi-nrp)
+          +--ro link-nrp-list
+             +--ro nrp* [nrp-id]
+                +--ro nrp-id                 uint32
+                +--ro nrp-link-attributes
+                   +--ro link-partition-type?   identityref
+                   +--ro bandwidth-value?       uint64
+                   +--ro selector-id
+                   |  +--ro srv6?                srv6-types:srv6-sid
+                   |  +--ro mpls-nrp-selector?   uint32
+                   +--ro statistics
+                      +--ro status
+                      |  +--ro admin-status
+                      |  |  +--ro status?        identityref
+                      |  |  +--ro last-change?   yang:date-and-time
+                      |  +--ro oper-status
+                      |     +--ro status?        identityref
+                      |     +--ro last-change?   yang:date-and-time
+                      +--ro one-way-available-bandwidth?   uint64
+                      +--ro one-way-utilized-bandwidth?    uint64
+                      +--ro one-way-min-delay?             uint32
+                      +--ro one-way-max-delay?             uint32
+                      +--ro one-way-delay-variation?       uint32
+                      +--ro one-way-packet-loss?           decimal64
+</pre>
+</div>
+<figcaption><a href="#figure-16" class="selfRef">Figure 16</a>:
+<a href="#name-full-tree-of-the-ietf-nrp-y" class="selfRef">Full Tree of the ietf-nrp YANG Module</a>
+        </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="nrps-device-yang-module-tree">
+<section id="appendix-C">
+      <h2 id="name-nrps-device-yang-module-tre">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-nrps-device-yang-module-tre" class="section-name selfRef">NRPs Device YANG Module Tree</a>
+      </h2>
+<p id="appendix-C-1"><a href="#fig-tree-device" class="auto internal xref">Figure 17</a> shows the full tree diagram of the NRPs device YANG model
+defined in module "ietf-nrp-device.yang".<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<span id="name-full-tree-of-the-ietf-nrp-d"></span><div id="fig-tree-device">
+<figure id="figure-17">
+        <div class="alignLeft art-ascii-art art-text artwork" id="appendix-C-2.1">
+<pre>
+=============== NOTE: '\' line wrapping per RFC 8792 ================
+
+module: ietf-nrp-device
+  +--rw nrp-policies
+     +--rw qos-profiles
+     |  +--rw phb-profile-identifier* [id]
+     |     +--rw id    string
+     +--rw nrp-policy* [name]
+        +--rw name                    string
+        +--rw nrp-id?                 uint32
+        +--rw resource-reservation
+        |  +--rw (max-bw-type)?
+        |     +--:(bw-value)
+        |     |  +--rw maximum-bandwidth?           uint64
+        |     +--:(bw-percentage)
+        |        +--rw maximum-bandwidth-percent?
+        |                rt-types:percentage
+        +--rw selector-id
+        |  +--rw ipv4-derived {ipv4-selector}?
+        |  |  +--rw destination-prefix*   inet:ipv4-prefix
+        |  +--rw ipv6
+        |  |       {ipv6-hbh-selector or srv6-selector or
+ipv6-destination-selector}?
+        |  |  +--rw (selector-type)?
+        |  |     +--:(dedicated) {ipv6-hbh-selector}?
+        |  |     |  +--rw ipv6-hbh-eh?          uint32
+        |  |     +--:(srv6-derived) {srv6-selector}?
+        |  |     |  +--rw srv6-sid*             srv6-types:srv6-sid
+        |  |     +--:(ipv6-destination-derived)
+        |  |              {ipv6-destination-selector}?
+        |  |        +--rw destination-prefix*   inet:ipv6-prefix
+        |  +--rw mpls
+        |  |       {mpls-mna-selector or mpls-post-stack-selector}?
+        |  |  +--rw (mpls-encapsulation)?
+        |  |     +--:(mna-in-stack) {mpls-mna-selector}?
+        |  |     |  +--rw in-stack-identifier?     uint32
+        |  |     |  +--rw identifier-format?       enumeration
+        |  |     +--:(post-stack) {mpls-post-stack-selector}?
+        |  |        +--rw post-stack-identifier?   uint32
+        |  +--rw acl-ref*        acl-ref {acl-selector}?
+        +--rw phb-profile?            leafref
+        +--rw igp-congruent!
+        |  +--rw multi-topology-id?   uint32
+        |  +--rw algo-id?             uint32
+        |  +--rw sharing?             boolean
+        +--rw interfaces
+           +--rw interface* [interface]
+              +--rw interface               if:interface-ref
+              +--rw resource-reservation
+              |  +--rw (max-bw-type)?
+              |     +--:(bw-value)
+              |     |  +--rw maximum-bandwidth?           uint64
+              |     +--:(bw-percentage)
+              |        +--rw maximum-bandwidth-percent?
+              |                rt-types:percentage
+              +--rw selector-id
+              |  +--rw ipv4-derived {ipv4-selector}?
+              |  |  +--rw destination-prefix*   inet:ipv4-prefix
+              |  +--rw ipv6
+              |  |       {ipv6-hbh-selector or srv6-selector or
+ipv6-destination-selector}?
+              |  |  +--rw (selector-type)?
+              |  |     +--:(dedicated) {ipv6-hbh-selector}?
+              |  |     |  +--rw ipv6-hbh-eh?          uint32
+              |  |     +--:(srv6-derived) {srv6-selector}?
+              |  |     |  +--rw srv6-sid*
+              |  |     |          srv6-types:srv6-sid
+              |  |     +--:(ipv6-destination-derived)
+              |  |              {ipv6-destination-selector}?
+              |  |        +--rw destination-prefix*
+              |  |                inet:ipv6-prefix
+              |  +--rw mpls
+              |  |       {mpls-mna-selector or mpls-post-stack-\
+                                                           selector}?
+              |  |  +--rw (mpls-encapsulation)?
+              |  |     +--:(mna-in-stack) {mpls-mna-selector}?
+              |  |     |  +--rw in-stack-identifier?     uint32
+              |  |     |  +--rw identifier-format?       enumeration
+              |  |     +--:(post-stack) {mpls-post-stack-selector}?
+              |  |        +--rw post-stack-identifier?   uint32
+              |  +--rw acl-ref*        acl-ref {acl-selector}?
+              +--rw phb-profile?            leafref
+</pre>
+</div>
+<figcaption><a href="#figure-17" class="selfRef">Figure 17</a>:
+<a href="#name-full-tree-of-the-ietf-nrp-d" class="selfRef">Full Tree of the ietf-nrp-device YANG Module</a>
+        </figcaption></figure>
+</div>
+</section>
+</div>
+<div id="contributors">
+<section id="appendix-D">
+      <h2 id="name-contributors">
+<a href="#name-contributors" class="section-name selfRef">Contributors</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Xufeng Liu</span></div>
+<div dir="auto" class="left"><span class="org">IBM Corporation</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:xufeng.liu.ietf@gmail.com" class="email">xufeng.liu.ietf@gmail.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Mohamed Boucadair</span></div>
+<div dir="auto" class="left"><span class="org">Orange</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:mohamed.boucadair@orange.com" class="email">mohamed.boucadair@orange.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Daniele Ceccarelli</span></div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Bin Wen</span></div>
+<div dir="auto" class="left"><span class="org">Comcast</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:Bin_Wen@://comcast.com" class="email">Bin_Wen@://comcast.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Ran Chen</span></div>
+<div dir="auto" class="left"><span class="org">ZTE Corporation</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:chen.ran@zte.com.cn" class="email">chen.ran@zte.com.cn</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Luis M. Contreras</span></div>
+<div dir="auto" class="left"><span class="org">Telefonica</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:luismiguel.contrerasmurillo@telefonica.com" class="email">luismiguel.contrerasmurillo@telefonica.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Ying Cheng</span></div>
+<div dir="auto" class="left"><span class="org">China Unicom</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:chengying10@chinaunicom.cn" class="email">chengying10@chinaunicom.cn</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Liyan Gong</span></div>
+<div dir="auto" class="left"><span class="org">China Mobile</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:gongliyan@chinamobile.com" class="email">gongliyan@chinamobile.com</a>
+</div>
+</address>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-E">
+      <h2 id="name-authors-addresses">
+<a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Bo Wu</span></div>
+<div dir="auto" class="left"><span class="org">Huawei Technologies</span></div>
+<div dir="auto" class="left"><span class="locality">Nanjing</span></div>
+<div dir="auto" class="left"><span class="country-name">China</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:lana.wubo@huawei.com" class="email">lana.wubo@huawei.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Dhruv Dhody</span></div>
+<div dir="auto" class="left"><span class="org">Huawei Technologies</span></div>
+<div dir="auto" class="left"><span class="country-name">India</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:dhruv.ietf@gmail.com" class="email">dhruv.ietf@gmail.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Vishnu Pavan Beeram</span></div>
+<div dir="auto" class="left"><span class="org">Juniper Networks</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:vbeeram@juniper.net" class="email">vbeeram@juniper.net</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Tarek Saad</span></div>
+<div dir="auto" class="left"><span class="org">Cisco Systems</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:tsaad.net@gmail.com" class="email">tsaad.net@gmail.com</a>
+</div>
+</address>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Shaofu Peng</span></div>
+<div dir="auto" class="left"><span class="org">ZTE Corporation</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:peng.shaofu@zte.com.cn" class="email">peng.shaofu@zte.com.cn</a>
+</div>
+</address>
+</section>
+</div>
+<script>const toc = document.getElementById("toc");
+toc.querySelector("h2").addEventListener("click", e => {
+  toc.classList.toggle("active");
+});
+toc.querySelector("nav").addEventListener("click", e => {
+  toc.classList.remove("active");
+});
+</script>
+</body>
+</html>

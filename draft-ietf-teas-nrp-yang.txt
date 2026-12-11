@@ -2,16 +2,16 @@
 
 
 
-TEAS Working Group                                            B. Wu, Ed.
+Traffic Engineering Architecture and Signaling                B. Wu, Ed.
 Internet-Draft                                                  D. Dhody
 Intended status: Standards Track                     Huawei Technologies
-Expires: 7 June 2027                                        V. P. Beeram
+Expires: 14 June 2027                                       V. P. Beeram
                                                         Juniper Networks
                                                                  T. Saad
                                                            Cisco Systems
                                                                  S. Peng
                                                          ZTE Corporation
-                                                         4 December 2026
+                                                        11 December 2026
 
 
         YANG Data Models for Network Resource Partitions (NRPs)
@@ -41,8 +41,9 @@ About This Document
    Status information for this document may be found at
    https://datatracker.ietf.org/doc/draft-ietf-teas-nrp-yang/.
 
-   Discussion of this document takes place on the TEAS Working Group
-   mailing list (mailto:teas@ietf.org), which is archived at
+   Discussion of this document takes place on the Traffic Engineering
+   Architecture and Signaling Working Group mailing list
+   (mailto:teas@ietf.org), which is archived at
    https://mailarchive.ietf.org/arch/browse/teas/.  Subscribe at
    https://www.ietf.org/mailman/listinfo/teas/.
 
@@ -61,7 +62,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -1992,9 +1993,9 @@ Table of Contents
               "Carrying Network Attribute Context Information in IPv6
               Extension Headers and its Applicability to Network
               Resource Partitions", Work in Progress, Internet-Draft,
-              draft-ietf-6man-enhanced-vpn-vtn-id-20, 4 December 2026,
+              draft-ietf-6man-enhanced-vpn-vtn-id-21, 7 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-6man-
-              enhanced-vpn-vtn-id-20>.
+              enhanced-vpn-vtn-id-21>.
 
    [I-D.ietf-lsr-isis-sr-vtn-mt]
               Xie, C., Ma, C., Dong, J., and Z. Li, "Applicability of
@@ -2195,7 +2196,7 @@ A.2.  Network-Level NRP Policy with Control-Plane Partition Example
                  "protocol-id": "ospfv3",
                  "instance-id": 1,
                  "division-id": 0,
-                 "algo-id": 128,
+                 "algo-number": 128,
                  "mt-id": 0
                }
              },
@@ -2227,7 +2228,7 @@ A.2.  Network-Level NRP Policy with Control-Plane Partition Example
            {
              "name": "NRP2-High-Bandwidth",
              "nrp-id": 200,
-             "mode": "control-plane-partition",
+             "mode": "ietf-nrp:control-plane-partition",
              "resource-reservation": {
                "maximum-bandwidth": "10000000000"
              },

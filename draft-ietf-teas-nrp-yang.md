@@ -27,7 +27,6 @@ author:
     org: Huawei Technologies
     city: Nanjing
     country: China
-    role: editor
     email: lana.wubo@huawei.com
 
   - name: Dhruv Dhody
@@ -625,7 +624,7 @@ specific attributes for cases where the QoS policies, NRP resources,
 and NRP selector IDs of an interface differ from the global NRP
 attributes of the device.
 
-{{fig-device}} shows the tree diagram of the "ietf-nrp-device YANG
+{{fig-device}} shows the tree diagram of the "ietf-nrp-device" YANG
  module.
 
 ~~~
